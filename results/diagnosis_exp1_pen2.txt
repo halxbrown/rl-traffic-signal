@@ -1,0 +1,35 @@
+=== Diagnostic report: 'exp1_pen2' (3 seeds) ===
+
+[WARN] PHASE THRASHING (seed 0)
+       36.9 switches/episode (0.18 per step; the physical max is 0.20). Each switch costs a yellow step where nobody moves.
+       -> Increase switch_penalty (env) so that frequent switching is costly.
+[WARN] WASTED GREEN (seed 0)
+       23.1/200 steps give green to an empty road while 3+ cars wait on red.
+       -> The state may not show which side is empty: use finer queue buckets near 0.
+[WARN] PHASE THRASHING (seed 1)
+       28.4 switches/episode (0.14 per step; the physical max is 0.20). Each switch costs a yellow step where nobody moves.
+       -> Increase switch_penalty (env) so that frequent switching is costly.
+[WARN] WASTED GREEN (seed 2)
+       21.0/200 steps give green to an empty road while 3+ cars wait on red.
+       -> The state may not show which side is empty: use finer queue buckets near 0.
+[WARN] BEHIND BEST BASELINE
+       Agent mean -506 vs Longest-Queue (m=2) -399 (27% worse). Agent avg queue 2.57 vs 2.05.
+       -> See the other findings for the likely causes.
+[INFO] UNREACHABLE STATE BUCKETS
+       The last queue bucket needs more than 30 cars (cap 30) and the last time bucket needs more than 200 steps (episode 200).
+       -> Trim the final bucket edge so every bucket can occur.
+[INFO] EMPTY AND NON-EMPTY QUEUES SHARE A BUCKET
+       Queue bucket 0 covers 0-2 cars, so 'empty' and '2 cars waiting' look identical to the agent.
+       -> Give 0 cars its own bucket, e.g. q_bins=(0, 0, 2, 5, 10, 18, 30).
+[OK] Exploration schedule
+       Epsilon reached its floor (0.050).
+[OK] Learning progress (seed 0)
+       Return improved +28% (early -672 -> late -481).
+[OK] Learning progress (seed 1)
+       Return improved +26% (early -676 -> late -500).
+[OK] Learning progress (seed 2)
+       Return improved +24% (early -688 -> late -520).
+[OK] Seed consistency
+       Frozen returns across seeds vary by 7% of the mean.
+
+Summary: 0 fail, 5 warn, 2 info, 5 ok

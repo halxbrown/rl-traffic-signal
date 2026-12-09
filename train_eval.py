@@ -1,5 +1,6 @@
 import argparse
 import csv
+import json
 import os
 import time
 
@@ -37,8 +38,9 @@ def train_seed_for(run_seed, episode):
 # Training
 # ---------------------------------------------------------------
 
-def train_one_seed(run_seed, episodes, agent_kwargs, tag):
-    env = TrafficSignalEnv(arrival_rates=TRAIN_RATES)
+def train_one_seed(run_seed, episodes, agent_kwargs, tag, switch_penalty=0.5):
+    # switch_penalty only shapes the TRAINING reward; evaluation always uses the default 0.5
+    env = TrafficSignalEnv(arrival_rates=TRAIN_RATES, switch_penalty=switch_penalty)
     agent = TabularQLearningAgent(seed=run_seed, **agent_kwargs)
     history = []
 
@@ -157,6 +159,12 @@ if __name__ == "__main__":
     parser.add_argument("--epsilon-decay", type=float, default=0.995)
     parser.add_argument("--lr", type=float, default=0.1)
     parser.add_argument("--gamma", type=float, default=0.95)
+    parser.add_argument("--switch-penalty", type=float, default=0.5,
+                        help="reward penalty per switch during training")
+    parser.add_argument("--q-bins", type=float, nargs="+", default=[0, 2, 5, 10, 18, 30],
+                        help="queue bucket edges, e.g. --q-bins 0 0 2 5 10 18")
+    parser.add_argument("--time-bins", type=float, nargs="+", default=[0, 3, 6, 10, 15, 200],
+                        help="time-in-phase bucket edges, e.g. --time-bins 0 2 3 6 10 15")
     parser.add_argument("--rates", type=float, nargs=2, default=list(TRAIN_RATES),
                         help="arrival rates for NS and EW, e.g. --rates 0.40 0.05")
     parser.add_argument("--tag", type=str, default="starter", help="name used in output filenames")
@@ -164,13 +172,18 @@ if __name__ == "__main__":
     TRAIN_RATES = tuple(args.rates)  # overrides the module-level default for this run
 
     os.makedirs(OUT_DIR, exist_ok=True)
-    agent_kwargs = {"epsilon_decay": args.epsilon_decay, "lr": args.lr, "gamma": args.gamma}
+    agent_kwargs = {"epsilon_decay": args.epsilon_decay, "lr": args.lr, "gamma": args.gamma,
+                    "q_bins": tuple(args.q_bins), "time_bins": tuple(args.time_bins)}
+
+    # Record exactly how this run was configured, so other scripts can rebuild the agent
+    with open(os.path.join(OUT_DIR, f"config_{args.tag}.json"), "w") as f:
+        json.dump(vars(args), f, indent=2)
 
     # 1. Train one agent per seed
     agents, histories = [], []
     for run_seed in TRAIN_SEEDS:
         start = time.time()
-        agent, history = train_one_seed(run_seed, args.episodes, agent_kwargs, args.tag)
+        agent, history = train_one_seed(run_seed, args.episodes, agent_kwargs, args.tag, args.switch_penalty)
         agents.append(agent)
         histories.append(history)
         print(f"Trained seed {run_seed}: final epsilon {agent.epsilon:.3f}, "
