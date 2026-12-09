@@ -157,8 +157,11 @@ if __name__ == "__main__":
     parser.add_argument("--epsilon-decay", type=float, default=0.995)
     parser.add_argument("--lr", type=float, default=0.1)
     parser.add_argument("--gamma", type=float, default=0.95)
+    parser.add_argument("--rates", type=float, nargs=2, default=list(TRAIN_RATES),
+                        help="arrival rates for NS and EW, e.g. --rates 0.40 0.05")
     parser.add_argument("--tag", type=str, default="starter", help="name used in output filenames")
     args = parser.parse_args()
+    TRAIN_RATES = tuple(args.rates)  # overrides the module-level default for this run
 
     os.makedirs(OUT_DIR, exist_ok=True)
     agent_kwargs = {"epsilon_decay": args.epsilon_decay, "lr": args.lr, "gamma": args.gamma}
