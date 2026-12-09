@@ -128,7 +128,9 @@ class TabularQLearningAgent:
         else:
             target = float(reward) + self.gamma * float(np.max(self.q_table[s_next]))
 
-        self.q_table[s + (a,)] = current_q + self.lr * (target - current_q)
+        td_error = target - current_q
+        self.q_table[s + (a,)] = current_q + self.lr * td_error
+        return float(td_error)
 
     def decay_epsilon(self):
         self.epsilon = max(self.epsilon_end, self.epsilon * self.epsilon_decay)

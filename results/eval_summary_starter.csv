@@ -1,0 +1,7 @@
+controller,total_reward,avg_queue,max_queue,total_cleared,total_switches
+Random,-714.035,3.599,9.3,110.95,33.05
+Fixed-Time (10),-723.75,3.691,9.5,111.75,16.0
+Longest-Queue (m=2),-398.635,2.049,6.85,113.95,23.15
+Q-learning (seed 0),-1320.83,6.673,14.85,107.35,15.4
+Q-learning (seed 1),-612.71,3.098,8.75,111.95,30.9
+Q-learning (seed 2),-1118.865,5.655,13.5,111.05,20.25
