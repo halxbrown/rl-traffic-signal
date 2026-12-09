@@ -1,0 +1,49 @@
+=== Diagnostic report: 'starter' (3 seeds) ===
+
+[FAIL] EXPLORATION NEVER FINISHED
+       Final epsilon is 0.222, but the floor is 0.05. The agent was still acting randomly 22% of the time when training stopped.
+       -> Train for more episodes or use a faster epsilon_decay.
+[WARN] LANE STARVATION (seed 0)
+       EW's longest red wait with cars queued averages 47 steps per episode (worst 79); avg queue NS 3.72 vs EW 3.27.
+       -> Add a waiting-time term to the reward, or check the time-in-phase buckets.
+[WARN] WASTED GREEN (seed 0)
+       76.7/200 steps give green to an empty road while 3+ cars wait on red.
+       -> The state may not show which side is empty: use finer queue buckets near 0.
+[WARN] UNTRAINED DECISIONS (seed 0)
+       8.7% of greedy decisions happen in states where an action was never tried (Q-table coverage 15%). The frozen policy is guessing there.
+       -> Train longer or slow the epsilon decay so exploration reaches these states.
+[WARN] PHASE THRASHING (seed 1)
+       31.0 switches/episode (0.15 per step; the physical max is 0.20). Each switch costs a yellow step where nobody moves.
+       -> Increase switch_penalty (env) so that frequent switching is costly.
+[WARN] WASTED GREEN (seed 1)
+       28.9/200 steps give green to an empty road while 3+ cars wait on red.
+       -> The state may not show which side is empty: use finer queue buckets near 0.
+[WARN] LANE STARVATION (seed 2)
+       NS's longest red wait with cars queued averages 39 steps per episode (worst 56); avg queue NS 4.75 vs EW 0.81.
+       -> Add a waiting-time term to the reward, or check the time-in-phase buckets.
+[WARN] WASTED GREEN (seed 2)
+       68.1/200 steps give green to an empty road while 3+ cars wait on red.
+       -> The state may not show which side is empty: use finer queue buckets near 0.
+[WARN] UNTRAINED DECISIONS (seed 2)
+       3.4% of greedy decisions happen in states where an action was never tried (Q-table coverage 17%). The frozen policy is guessing there.
+       -> Train longer or slow the epsilon decay so exploration reaches these states.
+[WARN] HIGH SEED VARIANCE
+       Frozen returns across seeds: -1321, -613, -1119 (std is 29% of the mean). Results depend on which seed you got.
+       -> Train longer, lower lr, or report the mean over more seeds.
+[WARN] BEHIND BEST BASELINE
+       Agent mean -1017 vs Longest-Queue (m=2) -399 (155% worse). Agent avg queue 5.14 vs 2.05.
+       -> See the other findings for the likely causes.
+[INFO] UNREACHABLE STATE BUCKETS
+       The last queue bucket needs more than 30 cars (cap 30) and the last time bucket needs more than 200 steps (episode 200).
+       -> Trim the final bucket edge so every bucket can occur.
+[INFO] EMPTY AND NON-EMPTY QUEUES SHARE A BUCKET
+       Queue bucket 0 covers 0-2 cars, so 'empty' and '2 cars waiting' look identical to the agent.
+       -> Give 0 cars its own bucket, e.g. q_bins=(0, 0, 2, 5, 10, 18, 30).
+[OK] Learning progress (seed 0)
+       Return improved +24% (early -680 -> late -515).
+[OK] Learning progress (seed 1)
+       Return improved +25% (early -704 -> late -527).
+[OK] Learning progress (seed 2)
+       Return improved +29% (early -723 -> late -515).
+
+Summary: 1 fail, 10 warn, 2 info, 3 ok
