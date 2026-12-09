@@ -60,6 +60,81 @@ class LongestQueueController:
 
 
 # ---------------------------------------------------------------
+# Learning agent
+# ---------------------------------------------------------------
+
+class TabularQLearningAgent:
+    """
+    Tabular Q-Learning agent with state discretization and epsilon-greedy exploration.
+    """
+
+    def __init__(
+        self,
+        action_dim=2,
+        q_bins=(0, 2, 5, 10, 18, 30),      # Queue bucket edges
+        time_bins=(0, 3, 6, 10, 15, 200),  # Elapsed phase duration edges
+        lr=0.1,
+        gamma=0.95,
+        epsilon_start=1.0,
+        epsilon_end=0.05,
+        epsilon_decay=0.995,
+        seed=42,
+    ):
+        self.action_dim = int(action_dim)
+        self.q_bins = np.array(q_bins, dtype=np.float32)
+        self.time_bins = np.array(time_bins, dtype=np.float32)
+        self.lr = float(lr)
+        self.gamma = float(gamma)
+        self.epsilon = float(epsilon_start)
+        self.epsilon_end = float(epsilon_end)
+        self.epsilon_decay = float(epsilon_decay)
+        self.rng = np.random.default_rng(seed)
+
+        # Dimensions: [q_ns_bucket, q_ew_bucket, active_phase, time_bucket, clearance_flag, action]
+        n_q = len(self.q_bins)
+        n_t = len(self.time_bins)
+        self.q_table = np.zeros(
+            (n_q, n_q, 2, n_t, 2, self.action_dim),
+            dtype=np.float32,
+        )
+
+    def discretize(self, obs):
+        # obs: [queue_ns, queue_ew, active_phase, time_in_phase, clearance_timer]
+        q_ns_idx = int(np.digitize(obs[0], self.q_bins[1:], right=True))
+        q_ew_idx = int(np.digitize(obs[1], self.q_bins[1:], right=True))
+        phase_idx = int(np.clip(obs[2], 0, 1))
+        t_idx = int(np.digitize(obs[3], self.time_bins[1:], right=True))
+        clr_idx = 1 if obs[4] > 0 else 0
+        return (q_ns_idx, q_ew_idx, phase_idx, t_idx, clr_idx)
+
+    def act(self, obs, greedy=False):
+        if (not greedy) and (self.rng.random() < self.epsilon):
+            return int(self.rng.integers(0, self.action_dim))
+        state = self.discretize(obs)
+        q_values = self.q_table[state]
+        # Break ties randomly to avoid directional bias
+        max_val = np.max(q_values)
+        best_actions = np.flatnonzero(np.isclose(q_values, max_val))
+        return int(self.rng.choice(best_actions))
+
+    def update(self, obs, action, reward, next_obs, done):
+        s = self.discretize(obs)
+        s_next = self.discretize(next_obs)
+        a = int(action)
+
+        current_q = self.q_table[s + (a,)]
+        if done:
+            target = float(reward)
+        else:
+            target = float(reward) + self.gamma * float(np.max(self.q_table[s_next]))
+
+        self.q_table[s + (a,)] = current_q + self.lr * (target - current_q)
+
+    def decay_epsilon(self):
+        self.epsilon = max(self.epsilon_end, self.epsilon * self.epsilon_decay)
+
+
+# ---------------------------------------------------------------
 # Run one episode with a FIXED seed so every controller faces
 # the exact same traffic.
 # ---------------------------------------------------------------
