@@ -1,0 +1,29 @@
+=== Diagnostic report: 'exp2_bins' (3 seeds) ===
+
+[WARN] HIGH LATE-TRAINING VARIANCE (seed 1)
+       Std of the last 200 episode returns is 177 (45% of the mean).
+       -> Lower lr late in training, or check that epsilon_end is not too high.
+[WARN] PHASE THRASHING (seed 0)
+       27.1 switches/episode (0.14 per step; the physical max is 0.20). Each switch costs a yellow step where nobody moves.
+       -> Increase switch_penalty (env) so that frequent switching is costly.
+[WARN] PHASE THRASHING (seed 1)
+       28.4 switches/episode (0.14 per step; the physical max is 0.20). Each switch costs a yellow step where nobody moves.
+       -> Increase switch_penalty (env) so that frequent switching is costly.
+[WARN] PHASE THRASHING (seed 2)
+       25.6 switches/episode (0.13 per step; the physical max is 0.20). Each switch costs a yellow step where nobody moves.
+       -> Increase switch_penalty (env) so that frequent switching is costly.
+[WARN] BEHIND BEST BASELINE
+       Agent mean -442 vs Longest-Queue (m=2) -399 (11% worse). Agent avg queue 2.25 vs 2.05.
+       -> See the other findings for the likely causes.
+[OK] Exploration schedule
+       Epsilon reached its floor (0.050).
+[OK] Learning progress (seed 0)
+       Return improved +36% (early -576 -> late -367).
+[OK] Learning progress (seed 1)
+       Return improved +32% (early -583 -> late -393).
+[OK] Learning progress (seed 2)
+       Return improved +35% (early -604 -> late -391).
+[OK] Seed consistency
+       Frozen returns across seeds vary by 5% of the mean.
+
+Summary: 0 fail, 5 warn, 0 info, 5 ok

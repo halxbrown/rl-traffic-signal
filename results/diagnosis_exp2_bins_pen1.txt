@@ -1,0 +1,25 @@
+=== Diagnostic report: 'exp2_bins_pen1' (3 seeds) ===
+
+[WARN] PHASE THRASHING (seed 0)
+       28.8 switches/episode (0.14 per step; the physical max is 0.20). Each switch costs a yellow step where nobody moves.
+       -> Increase switch_penalty (env) so that frequent switching is costly.
+[WARN] PHASE THRASHING (seed 1)
+       30.1 switches/episode (0.15 per step; the physical max is 0.20). Each switch costs a yellow step where nobody moves.
+       -> Increase switch_penalty (env) so that frequent switching is costly.
+[WARN] PHASE THRASHING (seed 2)
+       27.4 switches/episode (0.14 per step; the physical max is 0.20). Each switch costs a yellow step where nobody moves.
+       -> Increase switch_penalty (env) so that frequent switching is costly.
+[OK] Exploration schedule
+       Epsilon reached its floor (0.050).
+[OK] Learning progress (seed 0)
+       Return improved +33% (early -585 -> late -391).
+[OK] Learning progress (seed 1)
+       Return improved +37% (early -605 -> late -384).
+[OK] Learning progress (seed 2)
+       Return improved +35% (early -633 -> late -409).
+[OK] Seed consistency
+       Frozen returns across seeds vary by 6% of the mean.
+[OK] Baseline comparison
+       Agent mean -396 matches or beats Longest-Queue (m=2) (-399).
+
+Summary: 0 fail, 3 warn, 0 info, 6 ok
