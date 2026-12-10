@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation, PillowWriter
 
 from traffic_env import TrafficSignalEnv
-from agent import TabularQLearningAgent, load_trained_agent
+from agent import TabularQLearningAgent, LongestQueueController, load_trained_agent
 
 OUT_DIR = "results"
 LIGHT_COLORS = {"GREEN": "#00b894", "RED": "#ec4647", "YELLOW": "#f2a600"}
@@ -54,7 +54,7 @@ def trace_lines(title, frames, summary):
     return lines
 
 
-def save_gif(before, after, path, fps=10):
+def save_gif(before, after, path, labels=("Before (untrained)", "After (trained)"), fps=10):
     n = min(len(before), len(after))
     steps = np.arange(1, n + 1)
     q_before = [f["total_queue"] for f in before[:n]]
@@ -63,10 +63,10 @@ def save_gif(before, after, path, fps=10):
 
     fig, (ax_b, ax_a, ax_line) = plt.subplots(1, 3, figsize=(13, 4.2),
                                               gridspec_kw={"width_ratios": [1, 1, 2]})
-    fig.suptitle("Traffic signal control: Before vs. After training (same traffic)", color="#191919")
+    fig.suptitle(f"Traffic signal control: {labels[0]} vs. {labels[1]} (same traffic)", color="#191919")
 
     bar_sets = []
-    for ax, label in [(ax_b, "Before (untrained)"), (ax_a, "After (trained)")]:
+    for ax, label in [(ax_b, labels[0]), (ax_a, labels[1])]:
         bars = ax.bar(["NS", "EW"], [0, 0], width=0.6)
         ax.set_ylim(0, y_max)
         ax.set_ylabel("Cars waiting", color="#191919")
@@ -82,8 +82,8 @@ def save_gif(before, after, path, fps=10):
     ax_line.grid(color="#e5e5e5", linewidth=0.8)
     for side in ("top", "right"):
         ax_line.spines[side].set_visible(False)
-    (line_b,) = ax_line.plot([], [], color="#f47230", linestyle="--", linewidth=2, label="Before")
-    (line_a,) = ax_line.plot([], [], color="#257de0", linewidth=2, label="After")
+    (line_b,) = ax_line.plot([], [], color="#f47230", linestyle="--", linewidth=2, label=labels[0])
+    (line_a,) = ax_line.plot([], [], color="#257de0", linewidth=2, label=labels[1])
     ax_line.legend(frameon=False, loc="upper left")
     step_text = ax_line.text(0.98, 0.95, "", transform=ax_line.transAxes, ha="right", va="top", color="#666666")
     light_texts = [ax.text(0.5, 0.97, "", transform=ax.transAxes, ha="center", va="top", fontsize=9,
@@ -111,38 +111,48 @@ def save_gif(before, after, path, fps=10):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Before vs. After replay on one identical traffic episode.")
-    parser.add_argument("--tag", default="exp2_bins_pen1", help="which trained run to load as 'After'")
-    parser.add_argument("--seed", type=int, default=2,
-                        help="which training run's Q-table to load (2 = median of the 3 final runs)")
+    parser.add_argument("--tag", default="exp3_mixed", help="which trained run to load as 'After'")
+    parser.add_argument("--seed", type=int, default=1,
+                        help="which training run's Q-table to load (1 = median of the 3 final runs)")
     parser.add_argument("--episode", type=int, default=1001, help="test traffic seed to replay")
     parser.add_argument("--rates", type=float, nargs=2, default=[0.35, 0.20])
+    parser.add_argument("--compare", choices=["untrained", "longest-queue"], default="untrained",
+                        help="what to show on the left: the untrained agent, or the Longest-Queue baseline")
     parser.add_argument("--no-gif", action="store_true", help="skip the animation (faster)")
     args = parser.parse_args()
     rates = tuple(args.rates)
     os.makedirs(OUT_DIR, exist_ok=True)
 
-    # "Before": a brand-new agent. Its Q-table is all zeros, so every choice is a coin flip.
-    before_agent = TabularQLearningAgent(seed=args.seed)
+    if args.compare == "untrained":
+        # "Before": a brand-new agent. Its Q-table is all zeros, so every choice is a coin flip.
+        before_agent = TabularQLearningAgent(seed=args.seed)
+        labels = ("Before (untrained)", "After (trained)")
+    else:
+        # Failure-mode analysis: put the trained agent next to the best baseline instead
+        before_agent = LongestQueueController(min_green_steps=3, margin=2)
+        labels = ("Longest-Queue", "Trained agent")
     # "After": the same agent class, loaded with a trained Q-table.
     after_agent = load_trained_agent(args.tag, args.seed)
 
     before, before_sum = rollout(before_agent, args.episode, rates)
     after, after_sum = rollout(after_agent, args.episode, rates)
 
-    before_lines = trace_lines(f"BEFORE training (untrained agent), test episode {args.episode}", before, before_sum)
-    after_lines = trace_lines(f"AFTER training ({args.tag}, seed {args.seed}), test episode {args.episode}", after, after_sum)
-    trace_path = os.path.join(OUT_DIR, f"replay_trace_{args.tag}_seed{args.seed}_ep{args.episode}.txt")
+    name = f"{args.tag}_seed{args.seed}_ep{args.episode}" + ("_vs_lq" if args.compare == "longest-queue" else "")
+    before_lines = trace_lines(f"{labels[0].upper()}, episode {args.episode}, rates {rates}", before, before_sum)
+    after_lines = trace_lines(f"{labels[1].upper()} ({args.tag}, seed {args.seed}), episode {args.episode}, "
+                              f"rates {rates}", after, after_sum)
+    trace_path = os.path.join(OUT_DIR, f"replay_trace_{name}.txt")
     with open(trace_path, "w") as f:
         f.write("\n".join(before_lines + [""] + after_lines) + "\n")
 
-    print("BEFORE:", before_sum)
-    print("AFTER :", after_sum)
-    print("\nFirst 25 steps, BEFORE:")
+    print(f"{labels[0]:>20s}:", before_sum)
+    print(f"{labels[1]:>20s}:", after_sum)
+    print(f"\nFirst 25 steps, {labels[0]}:")
     print("\n".join(before_lines[3:3 + 26]))
     print(f"\nFull step-by-step traces saved to {trace_path}")
 
     if not args.no_gif:
-        gif_path = os.path.join(OUT_DIR, f"before_vs_after_{args.tag}_seed{args.seed}_ep{args.episode}.gif")
+        gif_path = os.path.join(OUT_DIR, f"replay_{name}.gif")
         print("Rendering GIF (takes about a minute)...")
-        save_gif(before, after, gif_path)
+        save_gif(before, after, gif_path, labels)
         print(f"Saved {gif_path}")
