@@ -1,0 +1,26 @@
+=== Diagnostic report: 'simple' (3 seeds) ===
+
+[WARN] LANE STARVATION (seed 1)
+       EW's longest red wait with cars queued averages 64 steps per episode (worst 106); avg queue NS 0.45 vs EW 1.02.
+       -> Add a waiting-time term to the reward, or check the time-in-phase buckets.
+[WARN] BEHIND BEST BASELINE
+       Agent mean -285 vs Longest-Queue (m=2) -213 (34% worse). Agent avg queue 1.48 vs 1.14.
+       -> See the other findings for the likely causes.
+[INFO] UNREACHABLE STATE BUCKETS
+       The last queue bucket needs more than 30 cars (cap 30) and the last time bucket needs more than 200 steps (episode 200).
+       -> Trim the final bucket edge so every bucket can occur.
+[INFO] EMPTY AND NON-EMPTY QUEUES SHARE A BUCKET
+       Queue bucket 0 covers 0-2 cars, so 'empty' and '2 cars waiting' look identical to the agent.
+       -> Give 0 cars its own bucket, e.g. q_bins=(0, 0, 2, 5, 10, 18, 30).
+[OK] Exploration schedule
+       Epsilon reached its floor (0.050).
+[OK] Learning progress (seed 0)
+       Return improved +61% (early -684 -> late -268).
+[OK] Learning progress (seed 1)
+       Return improved +59% (early -660 -> late -273).
+[OK] Learning progress (seed 2)
+       Return improved +60% (early -689 -> late -274).
+[OK] Seed consistency
+       Frozen returns across seeds vary by 2% of the mean.
+
+Summary: 0 fail, 2 warn, 2 info, 5 ok
