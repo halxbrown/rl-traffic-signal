@@ -38,14 +38,19 @@ def train_seed_for(run_seed, episode):
 # Training
 # ---------------------------------------------------------------
 
-def train_one_seed(run_seed, episodes, agent_kwargs, tag, switch_penalty=0.5):
+def train_one_seed(run_seed, episodes, agent_kwargs, tag, switch_penalty=0.5, random_rates=None):
     # switch_penalty only shapes the TRAINING reward; evaluation always uses the default 0.5
     env = TrafficSignalEnv(arrival_rates=TRAIN_RATES, switch_penalty=switch_penalty)
     agent = TabularQLearningAgent(seed=run_seed, **agent_kwargs)
+    rate_rng = np.random.default_rng(10_000 + run_seed)  # separate dice for picking traffic levels
     history = []
 
     for ep in range(1, episodes + 1):
-        obs, _ = env.reset(seed=train_seed_for(run_seed, ep), arrival_rates=TRAIN_RATES)
+        if random_rates:  # mixed traffic: new random NS and EW rates every episode
+            rates = tuple(float(r) for r in rate_rng.uniform(random_rates[0], random_rates[1], size=2))
+        else:
+            rates = TRAIN_RATES
+        obs, _ = env.reset(seed=train_seed_for(run_seed, ep), arrival_rates=rates)
         done = False
         ep_reward = 0.0
         q_ns, q_ew, totals, td_errors = [], [], [], []
@@ -67,6 +72,8 @@ def train_one_seed(run_seed, episodes, agent_kwargs, tag, switch_penalty=0.5):
         history.append({
             "seed": run_seed,
             "episode": ep,
+            "rate_ns": round(rates[0], 3),
+            "rate_ew": round(rates[1], 3),
             "epsilon": round(agent.epsilon, 4),
             "total_reward": round(ep_reward, 3),
             "avg_queue": round(float(np.mean(totals)), 3),
@@ -165,6 +172,8 @@ if __name__ == "__main__":
                         help="queue bucket edges, e.g. --q-bins 0 0 2 5 10 18")
     parser.add_argument("--time-bins", type=float, nargs="+", default=[0, 3, 6, 10, 15, 200],
                         help="time-in-phase bucket edges, e.g. --time-bins 0 2 3 6 10 15")
+    parser.add_argument("--random-rates", type=float, nargs=2, default=None, metavar=("LOW", "HIGH"),
+                        help="train on mixed traffic: each episode draws NS and EW rates from [LOW, HIGH]")
     parser.add_argument("--rates", type=float, nargs=2, default=list(TRAIN_RATES),
                         help="arrival rates for NS and EW, e.g. --rates 0.40 0.05")
     parser.add_argument("--tag", type=str, default="starter", help="name used in output filenames")
@@ -183,7 +192,8 @@ if __name__ == "__main__":
     agents, histories = [], []
     for run_seed in TRAIN_SEEDS:
         start = time.time()
-        agent, history = train_one_seed(run_seed, args.episodes, agent_kwargs, args.tag, args.switch_penalty)
+        agent, history = train_one_seed(run_seed, args.episodes, agent_kwargs, args.tag,
+                                        args.switch_penalty, args.random_rates)
         agents.append(agent)
         histories.append(history)
         print(f"Trained seed {run_seed}: final epsilon {agent.epsilon:.3f}, "

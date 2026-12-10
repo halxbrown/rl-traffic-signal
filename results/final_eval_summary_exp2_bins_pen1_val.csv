@@ -1,0 +1,10 @@
+demand,controller,episodes,return,avg_queue,avg_queue_sd,max_queue,cleared,switches,win_rate_vs_lq,seed_spread
+Moderate,Fixed-Time,20,-723.7,3.69,0.94,9.5,111.8,16.0,,
+Moderate,Longest-Queue,20,-398.6,2.05,0.37,6.8,114.0,23.1,,
+Moderate,Q-learning (final),60,-398.8,2.04,0.6,6.8,113.8,28.6,61.7,2.18 / 1.86 / 2.07
+Heavy asymmetric,Fixed-Time,20,-2202.7,11.11,4.99,20.1,140.5,16.0,,
+Heavy asymmetric,Longest-Queue,20,-857.9,4.38,2.21,11.0,152.7,25.8,,
+Heavy asymmetric,Q-learning (final),60,-1305.6,6.61,5.2,14.4,146.9,27.5,20.0,6.95 / 7.17 / 5.70
+Reversed (EW busier),Fixed-Time,20,-701.9,3.58,0.97,9.1,112.0,16.0,,
+Reversed (EW busier),Longest-Queue,20,-386.2,1.99,0.33,6.8,113.5,22.4,,
+Reversed (EW busier),Q-learning (final),60,-634.5,3.21,2.24,9.1,110.9,30.4,33.3,3.29 / 2.42 / 3.92

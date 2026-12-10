@@ -11,10 +11,15 @@ from traffic_env import TrafficSignalEnv
 from agent import FixedTimeController, LongestQueueController, load_trained_agent, run_episode
 
 OUT_DIR = "results"
-# Brand-new seeds: never used for training OR for choosing between experiments
-FINAL_SEEDS = list(range(5001, 5051))
+SPLITS = {
+    # Validation: the seeds we already used to compare experiments; fine for choosing between models
+    "val": list(range(1001, 1021)),
+    # Final: brand-new seeds, never used for training OR for choosing between experiments
+    "final": list(range(5001, 5051)),
+}
+FINAL_SEEDS = SPLITS["final"]
 DEMANDS = {
-    "Moderate (trained on)": (0.35, 0.20),
+    "Moderate": (0.35, 0.20),
     "Heavy asymmetric": (0.50, 0.25),
     "Reversed (EW busier)": (0.20, 0.35),
 }
@@ -84,7 +89,7 @@ def plot(summary, path):
     ax.set_xticks(x)
     ax.set_xticklabels(demands, color="#191919")
     ax.set_ylabel("Avg total queue (vehicles)\nmean +/- std over test episodes", color="#191919")
-    ax.set_title(f"Final evaluation on {len(FINAL_SEEDS)} fresh traffic seeds (lower is better)", color="#191919")
+    ax.set_title(f"Evaluation on {len(FINAL_SEEDS)} held-out traffic seeds (lower is better)", color="#191919")
     ax.grid(axis="y", color="#e5e5e5", linewidth=0.8)
     ax.set_axisbelow(True)
     for side in ("top", "right"):
@@ -100,13 +105,17 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Final out-of-sample evaluation of the frozen policy.")
     parser.add_argument("--tag", default="exp2_bins_pen1")
     parser.add_argument("--run-seeds", type=int, nargs="+", default=[0, 1, 2])
+    parser.add_argument("--split", choices=list(SPLITS), default="final",
+                        help="'val' to compare models, 'final' only for the chosen model")
     args = parser.parse_args()
+    FINAL_SEEDS = SPLITS[args.split]  # evaluate_all() and plot() read this module-level name
     os.makedirs(OUT_DIR, exist_ok=True)
 
     rows = evaluate_all(args.tag, args.run_seeds)
     summary = summarize(rows)
 
-    print(f"Final policy: '{args.tag}' (runs {args.run_seeds}), {len(FINAL_SEEDS)} fresh seeds per demand level\n")
+    print(f"Policy: '{args.tag}' (runs {args.run_seeds}), split '{args.split}': "
+          f"{len(FINAL_SEEDS)} seeds per demand level\n")
     print(f"{'Demand':24s} {'Controller':20s} {'Return':>8s} {'AvgQ':>13s} {'MaxQ':>6s} {'Cleared':>8s} "
           f"{'Switch':>7s} {'Win vs LQ':>10s}  Per-seed AvgQ")
     for s in summary:
@@ -115,11 +124,13 @@ if __name__ == "__main__":
               f"{s['switches']:7.1f} {str(s.get('win_rate_vs_lq', '')) + ('%' if 'win_rate_vs_lq' in s else ''):>10s}  "
               f"{s.get('seed_spread', '')}")
 
-    for name, data in [("final_eval_episodes.csv", rows), ("final_eval_summary.csv", summary)]:
+    suffix = f"{args.tag}_{args.split}"
+    for name, data in [(f"final_eval_episodes_{suffix}.csv", rows), (f"final_eval_summary_{suffix}.csv", summary)]:
         keys = list(dict.fromkeys(k for r in data for k in r))
         with open(os.path.join(OUT_DIR, name), "w", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=keys)
             writer.writeheader()
             writer.writerows(data)
-    plot(summary, os.path.join(OUT_DIR, "final_comparison.png"))
-    print(f"\nSaved {OUT_DIR}/final_eval_episodes.csv, final_eval_summary.csv and final_comparison.png")
+    plot(summary, os.path.join(OUT_DIR, f"final_comparison_{suffix}.png"))
+    print(f"\nSaved {OUT_DIR}/final_eval_episodes_{suffix}.csv, final_eval_summary_{suffix}.csv "
+          f"and final_comparison_{suffix}.png")

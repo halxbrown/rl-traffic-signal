@@ -1,0 +1,751 @@
+demand,controller,run_seed,episode_seed,total_reward,avg_queue,max_queue,total_cleared,total_switches
+Moderate,Fixed-Time,,5001,-769.9999999999993,3.93,10,120,16
+Moderate,Fixed-Time,,5002,-580.2000000000003,2.96,8,99,16
+Moderate,Fixed-Time,,5003,-789.5999999999989,4.01,11,102,16
+Moderate,Fixed-Time,,5004,-711.0,3.615,10,100,16
+Moderate,Fixed-Time,,5005,-589.4,3.015,9,108,16
+Moderate,Fixed-Time,,5006,-722.5999999999991,3.69,8,117,16
+Moderate,Fixed-Time,,5007,-590.6,3.02,10,107,16
+Moderate,Fixed-Time,,5008,-912.199999999999,4.64,10,119,16
+Moderate,Fixed-Time,,5009,-591.6000000000001,3.025,7,107,16
+Moderate,Fixed-Time,,5010,-518.2000000000007,2.65,7,99,16
+Moderate,Fixed-Time,,5011,-632.7999999999995,3.235,10,111,16
+Moderate,Fixed-Time,,5012,-582.1999999999998,2.97,9,99,16
+Moderate,Fixed-Time,,5013,-822.3999999999988,4.19,10,118,16
+Moderate,Fixed-Time,,5014,-749.7999999999993,3.825,8,116,16
+Moderate,Fixed-Time,,5015,-733.7999999999992,3.74,11,111,16
+Moderate,Fixed-Time,,5016,-577.6000000000001,2.96,8,112,16
+Moderate,Fixed-Time,,5017,-589.3999999999997,3.005,9,98,16
+Moderate,Fixed-Time,,5018,-1291.3999999999976,6.555,14,138,16
+Moderate,Fixed-Time,,5019,-505.6000000000008,2.585,7,97,16
+Moderate,Fixed-Time,,5020,-752.799999999999,3.85,9,126,16
+Moderate,Fixed-Time,,5021,-421.4000000000007,2.16,7,93,16
+Moderate,Fixed-Time,,5022,-562.0000000000002,2.87,8,100,16
+Moderate,Fixed-Time,,5023,-607.9999999999994,3.105,8,105,16
+Moderate,Fixed-Time,,5024,-587.2000000000003,3.0,7,104,16
+Moderate,Fixed-Time,,5025,-704.3999999999988,3.6,9,118,16
+Moderate,Fixed-Time,,5026,-586.4000000000001,2.99,10,98,16
+Moderate,Fixed-Time,,5027,-578.4000000000002,2.965,7,113,16
+Moderate,Fixed-Time,,5028,-533.6000000000006,2.725,6,97,16
+Moderate,Fixed-Time,,5029,-1297.5999999999976,6.58,12,132,16
+Moderate,Fixed-Time,,5030,-696.9999999999994,3.56,8,115,16
+Moderate,Fixed-Time,,5031,-629.2,3.205,7,99,16
+Moderate,Fixed-Time,,5032,-662.9999999999984,3.38,11,105,16
+Moderate,Fixed-Time,,5033,-790.1999999999989,4.035,8,124,16
+Moderate,Fixed-Time,,5034,-586.5999999999992,3.0,8,107,16
+Moderate,Fixed-Time,,5035,-843.1999999999978,4.295,11,119,16
+Moderate,Fixed-Time,,5036,-594.7999999999995,3.04,10,106,16
+Moderate,Fixed-Time,,5037,-610.7999999999997,3.12,8,106,16
+Moderate,Fixed-Time,,5038,-484.40000000000083,2.47,8,88,16
+Moderate,Fixed-Time,,5039,-677.5999999999983,3.455,12,107,16
+Moderate,Fixed-Time,,5040,-534.0000000000006,2.735,7,105,16
+Moderate,Fixed-Time,,5041,-346.80000000000047,1.78,6,86,16
+Moderate,Fixed-Time,,5042,-358.40000000000055,1.84,5,88,16
+Moderate,Fixed-Time,,5043,-736.1999999999995,3.765,9,124,16
+Moderate,Fixed-Time,,5044,-580.8000000000001,2.965,9,101,16
+Moderate,Fixed-Time,,5045,-827.7999999999988,4.225,12,126,16
+Moderate,Fixed-Time,,5046,-827.1999999999985,4.205,11,109,16
+Moderate,Fixed-Time,,5047,-458.4000000000007,2.35,7,98,16
+Moderate,Fixed-Time,,5048,-720.9999999999995,3.675,9,110,16
+Moderate,Fixed-Time,,5049,-723.1999999999991,3.69,8,114,16
+Moderate,Fixed-Time,,5050,-698.3999999999997,3.56,10,108,16
+Moderate,Longest-Queue,,5001,-574.9000000000004,2.94,7,128,25
+Moderate,Longest-Queue,,5002,-307.3000000000005,1.585,5,101,21
+Moderate,Longest-Queue,,5003,-323.7000000000005,1.675,6,104,19
+Moderate,Longest-Queue,,5004,-327.5000000000007,1.69,5,105,21
+Moderate,Longest-Queue,,5005,-318.30000000000064,1.645,5,111,23
+Moderate,Longest-Queue,,5006,-343.6000000000009,1.785,7,117,20
+Moderate,Longest-Queue,,5007,-372.9000000000009,1.915,10,108,23
+Moderate,Longest-Queue,,5008,-401.40000000000083,2.075,6,123,22
+Moderate,Longest-Queue,,5009,-352.6000000000006,1.815,7,107,22
+Moderate,Longest-Queue,,5010,-319.90000000000055,1.64,5,98,23
+Moderate,Longest-Queue,,5011,-357.20000000000067,1.85,6,114,20
+Moderate,Longest-Queue,,5012,-351.70000000000084,1.81,7,99,19
+Moderate,Longest-Queue,,5013,-425.00000000000085,2.19,7,120,22
+Moderate,Longest-Queue,,5014,-403.1000000000008,2.075,6,117,23
+Moderate,Longest-Queue,,5015,-351.5000000000008,1.815,6,115,23
+Moderate,Longest-Queue,,5016,-292.8000000000007,1.53,5,111,18
+Moderate,Longest-Queue,,5017,-323.70000000000056,1.675,6,99,17
+Moderate,Longest-Queue,,5018,-670.5999999999997,3.43,9,142,26
+Moderate,Longest-Queue,,5019,-296.6000000000005,1.53,5,97,20
+Moderate,Longest-Queue,,5020,-466.00000000000114,2.4,7,130,24
+Moderate,Longest-Queue,,5021,-332.2000000000006,1.695,4,94,24
+Moderate,Longest-Queue,,5022,-393.30000000000086,2.01,7,101,23
+Moderate,Longest-Queue,,5023,-324.5000000000007,1.67,5,105,23
+Moderate,Longest-Queue,,5024,-367.10000000000076,1.885,6,107,23
+Moderate,Longest-Queue,,5025,-426.300000000001,2.195,6,121,23
+Moderate,Longest-Queue,,5026,-285.20000000000067,1.475,5,99,20
+Moderate,Longest-Queue,,5027,-350.7000000000007,1.805,5,114,25
+Moderate,Longest-Queue,,5028,-273.70000000000067,1.42,5,99,19
+Moderate,Longest-Queue,,5029,-479.20000000000095,2.475,7,134,22
+Moderate,Longest-Queue,,5030,-381.70000000000084,1.955,6,119,29
+Moderate,Longest-Queue,,5031,-289.10000000000065,1.505,6,102,17
+Moderate,Longest-Queue,,5032,-248.00000000000063,1.3,6,105,18
+Moderate,Longest-Queue,,5033,-414.40000000000083,2.14,6,128,24
+Moderate,Longest-Queue,,5034,-379.1000000000008,1.94,8,107,25
+Moderate,Longest-Queue,,5035,-434.6000000000011,2.24,11,122,22
+Moderate,Longest-Queue,,5036,-330.0000000000006,1.695,6,105,24
+Moderate,Longest-Queue,,5037,-313.0000000000007,1.615,7,105,22
+Moderate,Longest-Queue,,5038,-281.90000000000043,1.45,4,88,19
+Moderate,Longest-Queue,,5039,-325.80000000000075,1.685,7,106,20
+Moderate,Longest-Queue,,5040,-357.60000000000065,1.835,6,107,24
+Moderate,Longest-Queue,,5041,-211.10000000000022,1.105,4,87,15
+Moderate,Longest-Queue,,5042,-245.70000000000044,1.265,4,89,21
+Moderate,Longest-Queue,,5043,-388.8000000000008,2.01,5,126,24
+Moderate,Longest-Queue,,5044,-342.7000000000006,1.765,6,104,21
+Moderate,Longest-Queue,,5045,-423.8000000000009,2.18,7,126,26
+Moderate,Longest-Queue,,5046,-372.8000000000007,1.92,5,111,22
+Moderate,Longest-Queue,,5047,-273.70000000000044,1.415,5,99,21
+Moderate,Longest-Queue,,5048,-358.0000000000007,1.84,6,110,24
+Moderate,Longest-Queue,,5049,-316.2000000000009,1.645,7,114,20
+Moderate,Longest-Queue,,5050,-327.3000000000008,1.695,5,111,21
+Moderate,Q-learning (final),0,5001,-465.4000000000007,2.385,7,128,28
+Moderate,Q-learning (final),0,5002,-307.5000000000005,1.565,5,100,29
+Moderate,Q-learning (final),0,5003,-321.50000000000045,1.645,7,105,27
+Moderate,Q-learning (final),0,5004,-351.50000000000057,1.785,6,105,31
+Moderate,Q-learning (final),0,5005,-313.30000000000064,1.6,5,111,31
+Moderate,Q-learning (final),0,5006,-373.3000000000008,1.91,7,116,29
+Moderate,Q-learning (final),0,5007,-364.30000000000086,1.85,10,111,33
+Moderate,Q-learning (final),0,5008,-423.400000000001,2.17,7,123,28
+Moderate,Q-learning (final),0,5009,-275.4000000000005,1.4,5,108,34
+Moderate,Q-learning (final),0,5010,-282.90000000000055,1.435,5,98,31
+Moderate,Q-learning (final),0,5011,-324.0000000000007,1.665,7,115,28
+Moderate,Q-learning (final),0,5012,-292.5000000000008,1.49,7,100,29
+Moderate,Q-learning (final),0,5013,-435.5000000000008,2.225,8,120,29
+Moderate,Q-learning (final),0,5014,-434.10000000000093,2.21,6,117,31
+Moderate,Q-learning (final),0,5015,-319.50000000000057,1.645,6,115,27
+Moderate,Q-learning (final),0,5016,-307.60000000000053,1.58,5,112,28
+Moderate,Q-learning (final),0,5017,-245.7000000000004,1.265,5,99,25
+Moderate,Q-learning (final),0,5018,-570.9000000000002,2.93,8,143,27
+Moderate,Q-learning (final),0,5019,-284.1000000000004,1.44,5,97,31
+Moderate,Q-learning (final),0,5020,-418.200000000001,2.15,7,129,28
+Moderate,Q-learning (final),0,5021,-238.0000000000004,1.215,4,95,28
+Moderate,Q-learning (final),0,5022,-386.50000000000074,1.95,7,100,33
+Moderate,Q-learning (final),0,5023,-315.30000000000064,1.61,5,106,29
+Moderate,Q-learning (final),0,5024,-325.1000000000006,1.665,7,107,27
+Moderate,Q-learning (final),0,5025,-423.0000000000009,2.15,7,120,34
+Moderate,Q-learning (final),0,5026,-250.7000000000005,1.29,6,99,25
+Moderate,Q-learning (final),0,5027,-361.4000000000008,1.84,5,113,32
+Moderate,Q-learning (final),0,5028,-224.4000000000004,1.15,5,98,28
+Moderate,Q-learning (final),0,5029,-510.90000000000106,2.615,7,133,29
+Moderate,Q-learning (final),0,5030,-291.40000000000055,1.495,5,118,32
+Moderate,Q-learning (final),0,5031,-299.1000000000007,1.53,6,102,27
+Moderate,Q-learning (final),0,5032,-269.50000000000045,1.38,4,105,29
+Moderate,Q-learning (final),0,5033,-389.4000000000009,2.005,5,128,28
+Moderate,Q-learning (final),0,5034,-350.1000000000007,1.77,6,107,35
+Moderate,Q-learning (final),0,5035,-412.800000000001,2.11,8,121,30
+Moderate,Q-learning (final),0,5036,-244.80000000000038,1.26,6,106,28
+Moderate,Q-learning (final),0,5037,-265.1000000000005,1.37,6,107,25
+Moderate,Q-learning (final),0,5038,-262.90000000000043,1.325,5,88,31
+Moderate,Q-learning (final),0,5039,-389.2000000000009,1.98,9,104,28
+Moderate,Q-learning (final),0,5040,-335.6000000000006,1.705,6,107,32
+Moderate,Q-learning (final),0,5041,-195.60000000000025,1.005,4,87,24
+Moderate,Q-learning (final),0,5042,-203.20000000000027,1.025,4,89,32
+Moderate,Q-learning (final),0,5043,-486.60000000000105,2.48,7,127,32
+Moderate,Q-learning (final),0,5044,-247.2000000000006,1.27,4,104,28
+Moderate,Q-learning (final),0,5045,-403.60000000000093,2.06,6,127,34
+Moderate,Q-learning (final),0,5046,-340.8000000000006,1.735,6,111,32
+Moderate,Q-learning (final),0,5047,-225.40000000000015,1.15,5,98,30
+Moderate,Q-learning (final),0,5048,-350.00000000000057,1.78,6,110,32
+Moderate,Q-learning (final),0,5049,-340.50000000000085,1.745,6,115,29
+Moderate,Q-learning (final),0,5050,-364.10000000000076,1.865,7,112,27
+Moderate,Q-learning (final),1,5001,-508.8000000000009,2.595,8,126,30
+Moderate,Q-learning (final),1,5002,-317.2000000000006,1.61,5,99,30
+Moderate,Q-learning (final),1,5003,-326.50000000000057,1.665,7,105,29
+Moderate,Q-learning (final),1,5004,-325.3000000000006,1.66,6,106,29
+Moderate,Q-learning (final),1,5005,-309.50000000000057,1.58,5,110,31
+Moderate,Q-learning (final),1,5006,-360.30000000000075,1.845,6,116,29
+Moderate,Q-learning (final),1,5007,-309.30000000000086,1.58,9,111,31
+Moderate,Q-learning (final),1,5008,-435.400000000001,2.225,7,123,30
+Moderate,Q-learning (final),1,5009,-324.40000000000055,1.65,5,108,32
+Moderate,Q-learning (final),1,5010,-284.9000000000006,1.44,5,98,33
+Moderate,Q-learning (final),1,5011,-326.0000000000006,1.675,8,115,28
+Moderate,Q-learning (final),1,5012,-255.50000000000074,1.31,6,100,27
+Moderate,Q-learning (final),1,5013,-445.0000000000009,2.275,8,120,28
+Moderate,Q-learning (final),1,5014,-369.10000000000076,1.89,6,117,29
+Moderate,Q-learning (final),1,5015,-346.4000000000006,1.775,7,113,28
+Moderate,Q-learning (final),1,5016,-322.6000000000007,1.655,5,112,28
+Moderate,Q-learning (final),1,5017,-252.20000000000044,1.29,5,99,28
+Moderate,Q-learning (final),1,5018,-897.899999999998,4.58,11,143,21
+Moderate,Q-learning (final),1,5019,-303.10000000000036,1.54,5,97,29
+Moderate,Q-learning (final),1,5020,-486.2000000000011,2.485,7,129,30
+Moderate,Q-learning (final),1,5021,-265.2000000000004,1.345,5,94,30
+Moderate,Q-learning (final),1,5022,-338.50000000000085,1.72,8,100,29
+Moderate,Q-learning (final),1,5023,-274.30000000000064,1.405,4,106,29
+Moderate,Q-learning (final),1,5024,-318.8000000000005,1.63,7,106,28
+Moderate,Q-learning (final),1,5025,-451.20000000000084,2.295,8,119,32
+Moderate,Q-learning (final),1,5026,-288.2000000000005,1.475,7,99,26
+Moderate,Q-learning (final),1,5027,-313.7000000000008,1.61,6,114,29
+Moderate,Q-learning (final),1,5028,-231.40000000000046,1.185,5,98,28
+Moderate,Q-learning (final),1,5029,-501.400000000001,2.565,7,133,30
+Moderate,Q-learning (final),1,5030,-304.40000000000055,1.56,5,118,32
+Moderate,Q-learning (final),1,5031,-255.10000000000053,1.305,6,102,29
+Moderate,Q-learning (final),1,5032,-271.00000000000057,1.39,4,105,28
+Moderate,Q-learning (final),1,5033,-381.4000000000009,1.965,6,128,28
+Moderate,Q-learning (final),1,5034,-361.60000000000065,1.835,6,107,32
+Moderate,Q-learning (final),1,5035,-405.10000000000105,2.075,9,122,29
+Moderate,Q-learning (final),1,5036,-279.8000000000006,1.43,6,106,30
+Moderate,Q-learning (final),1,5037,-293.10000000000053,1.505,6,107,27
+Moderate,Q-learning (final),1,5038,-282.90000000000043,1.425,6,88,31
+Moderate,Q-learning (final),1,5039,-315.3000000000008,1.61,7,106,29
+Moderate,Q-learning (final),1,5040,-356.60000000000065,1.81,7,107,32
+Moderate,Q-learning (final),1,5041,-232.6000000000005,1.18,5,87,28
+Moderate,Q-learning (final),1,5042,-208.50000000000028,1.05,4,90,33
+Moderate,Q-learning (final),1,5043,-332.10000000000076,1.71,5,127,31
+Moderate,Q-learning (final),1,5044,-285.20000000000044,1.465,6,104,26
+Moderate,Q-learning (final),1,5045,-404.600000000001,2.075,6,127,30
+Moderate,Q-learning (final),1,5046,-334.80000000000064,1.705,5,111,32
+Moderate,Q-learning (final),1,5047,-257.40000000000026,1.31,5,98,30
+Moderate,Q-learning (final),1,5048,-375.0000000000006,1.91,6,110,30
+Moderate,Q-learning (final),1,5049,-337.50000000000085,1.725,6,115,31
+Moderate,Q-learning (final),1,5050,-356.1000000000007,1.82,7,112,29
+Moderate,Q-learning (final),2,5001,-552.8000000000005,2.825,8,126,26
+Moderate,Q-learning (final),2,5002,-325.80000000000064,1.66,5,101,28
+Moderate,Q-learning (final),2,5003,-247.90000000000046,1.28,6,103,25
+Moderate,Q-learning (final),2,5004,-319.3000000000005,1.635,5,106,27
+Moderate,Q-learning (final),2,5005,-267.3000000000005,1.385,5,111,25
+Moderate,Q-learning (final),2,5006,-412.6000000000008,2.115,7,117,26
+Moderate,Q-learning (final),2,5007,-377.3000000000011,1.935,9,111,25
+Moderate,Q-learning (final),2,5008,-432.400000000001,2.215,7,123,28
+Moderate,Q-learning (final),2,5009,-317.4000000000006,1.63,5,108,26
+Moderate,Q-learning (final),2,5010,-280.20000000000056,1.43,5,99,28
+Moderate,Q-learning (final),2,5011,-311.2000000000006,1.61,6,114,24
+Moderate,Q-learning (final),2,5012,-357.50000000000085,1.82,8,100,27
+Moderate,Q-learning (final),2,5013,-464.5000000000009,2.375,8,120,27
+Moderate,Q-learning (final),2,5014,-324.1000000000007,1.68,6,117,23
+Moderate,Q-learning (final),2,5015,-392.2000000000008,2.01,6,114,26
+Moderate,Q-learning (final),2,5016,-346.5000000000007,1.775,5,110,27
+Moderate,Q-learning (final),2,5017,-317.70000000000056,1.625,6,99,25
+Moderate,Q-learning (final),2,5018,-766.5999999999989,3.91,9,142,26
+Moderate,Q-learning (final),2,5019,-288.6000000000004,1.47,5,97,28
+Moderate,Q-learning (final),2,5020,-489.4000000000011,2.51,7,128,26
+Moderate,Q-learning (final),2,5021,-277.2000000000005,1.415,5,94,26
+Moderate,Q-learning (final),2,5022,-323.00000000000074,1.65,7,100,26
+Moderate,Q-learning (final),2,5023,-300.30000000000064,1.54,4,106,27
+Moderate,Q-learning (final),2,5024,-263.10000000000065,1.365,6,107,23
+Moderate,Q-learning (final),2,5025,-387.0000000000009,1.98,6,120,30
+Moderate,Q-learning (final),2,5026,-323.40000000000055,1.65,6,98,26
+Moderate,Q-learning (final),2,5027,-285.70000000000056,1.475,5,114,27
+Moderate,Q-learning (final),2,5028,-227.9000000000004,1.175,5,98,25
+Moderate,Q-learning (final),2,5029,-486.40000000000094,2.495,7,133,28
+Moderate,Q-learning (final),2,5030,-405.70000000000084,2.075,7,119,29
+Moderate,Q-learning (final),2,5031,-283.5000000000007,1.45,6,100,27
+Moderate,Q-learning (final),2,5032,-309.2000000000006,1.585,6,104,26
+Moderate,Q-learning (final),2,5033,-385.400000000001,1.99,7,128,26
+Moderate,Q-learning (final),2,5034,-391.4000000000009,1.995,7,108,28
+Moderate,Q-learning (final),2,5035,-445.1000000000011,2.28,11,122,27
+Moderate,Q-learning (final),2,5036,-328.8000000000006,1.68,6,106,28
+Moderate,Q-learning (final),2,5037,-304.1000000000008,1.565,7,107,25
+Moderate,Q-learning (final),2,5038,-266.90000000000043,1.355,6,88,27
+Moderate,Q-learning (final),2,5039,-334.80000000000086,1.715,7,106,26
+Moderate,Q-learning (final),2,5040,-350.3000000000006,1.79,6,106,27
+Moderate,Q-learning (final),2,5041,-267.1000000000005,1.36,5,87,25
+Moderate,Q-learning (final),2,5042,-264.2000000000004,1.34,4,89,28
+Moderate,Q-learning (final),2,5043,-448.100000000001,2.295,6,127,29
+Moderate,Q-learning (final),2,5044,-296.2000000000006,1.52,6,104,26
+Moderate,Q-learning (final),2,5045,-403.60000000000093,2.075,6,127,28
+Moderate,Q-learning (final),2,5046,-358.5000000000006,1.835,6,110,27
+Moderate,Q-learning (final),2,5047,-273.40000000000043,1.4,5,98,26
+Moderate,Q-learning (final),2,5048,-350.5000000000006,1.795,6,110,27
+Moderate,Q-learning (final),2,5049,-428.50000000000097,2.19,8,115,27
+Moderate,Q-learning (final),2,5050,-302.1000000000006,1.555,5,112,27
+Heavy asymmetric,Fixed-Time,,5001,-2129.999999999998,10.74,30,130,16
+Heavy asymmetric,Fixed-Time,,5002,-1361.3999999999962,6.905,12,138,16
+Heavy asymmetric,Fixed-Time,,5003,-1544.3999999999976,7.815,16,133,16
+Heavy asymmetric,Fixed-Time,,5004,-1427.9999999999984,7.225,20,125,16
+Heavy asymmetric,Fixed-Time,,5005,-2392.8,12.08,20,156,16
+Heavy asymmetric,Fixed-Time,,5006,-2257.9999999999986,11.39,22,140,16
+Heavy asymmetric,Fixed-Time,,5007,-3187.600000000006,16.04,23,142,16
+Heavy asymmetric,Fixed-Time,,5008,-2064.5999999999963,10.43,19,147,16
+Heavy asymmetric,Fixed-Time,,5009,-2210.999999999998,11.15,18,135,16
+Heavy asymmetric,Fixed-Time,,5010,-2418.0,12.19,17,140,16
+Heavy asymmetric,Fixed-Time,,5011,-1845.599999999996,9.325,18,137,16
+Heavy asymmetric,Fixed-Time,,5012,-2024.399999999996,10.22,17,138,16
+Heavy asymmetric,Fixed-Time,,5013,-2546.4000000000005,12.83,23,138,16
+Heavy asymmetric,Fixed-Time,,5014,-3456.2000000000044,17.375,30,134,16
+Heavy asymmetric,Fixed-Time,,5015,-1806.399999999996,9.13,16,138,16
+Heavy asymmetric,Fixed-Time,,5016,-2623.3999999999996,13.21,24,133,16
+Heavy asymmetric,Fixed-Time,,5017,-1965.1999999999969,9.915,18,129,16
+Heavy asymmetric,Fixed-Time,,5018,-3485.6000000000045,17.53,30,142,16
+Heavy asymmetric,Fixed-Time,,5019,-950.1999999999994,4.84,18,129,16
+Heavy asymmetric,Fixed-Time,,5020,-2338.3999999999987,11.795,22,143,16
+Heavy asymmetric,Fixed-Time,,5021,-1360.199999999998,6.885,17,124,16
+Heavy asymmetric,Fixed-Time,,5022,-1097.7999999999968,5.59,10,141,16
+Heavy asymmetric,Fixed-Time,,5023,-1922.3999999999962,9.715,15,143,16
+Heavy asymmetric,Fixed-Time,,5024,-1555.1999999999973,7.86,16,124,16
+Heavy asymmetric,Fixed-Time,,5025,-2031.999999999996,10.265,16,145,16
+Heavy asymmetric,Fixed-Time,,5026,-813.1999999999979,4.155,11,129,16
+Heavy asymmetric,Fixed-Time,,5027,-1398.599999999997,7.085,14,132,16
+Heavy asymmetric,Fixed-Time,,5028,-1661.199999999996,8.405,14,139,16
+Heavy asymmetric,Fixed-Time,,5029,-3044.6000000000035,15.335,31,152,16
+Heavy asymmetric,Fixed-Time,,5030,-3814.200000000007,19.165,31,134,16
+Heavy asymmetric,Fixed-Time,,5031,-1644.5999999999965,8.325,16,142,16
+Heavy asymmetric,Fixed-Time,,5032,-1361.7999999999977,6.9,16,131,16
+Heavy asymmetric,Fixed-Time,,5033,-1738.7999999999975,8.795,16,141,16
+Heavy asymmetric,Fixed-Time,,5034,-3139.600000000006,15.79,23,132,16
+Heavy asymmetric,Fixed-Time,,5035,-2069.199999999996,10.445,17,139,16
+Heavy asymmetric,Fixed-Time,,5036,-2841.4000000000037,14.315,23,148,16
+Heavy asymmetric,Fixed-Time,,5037,-2999.800000000003,15.095,30,136,16
+Heavy asymmetric,Fixed-Time,,5038,-1011.5999999999983,5.15,13,132,16
+Heavy asymmetric,Fixed-Time,,5039,-1547.799999999996,7.84,17,141,16
+Heavy asymmetric,Fixed-Time,,5040,-1896.5999999999967,9.575,23,132,16
+Heavy asymmetric,Fixed-Time,,5041,-1248.9999999999968,6.335,12,130,16
+Heavy asymmetric,Fixed-Time,,5042,-790.1999999999988,4.035,8,124,16
+Heavy asymmetric,Fixed-Time,,5043,-3338.0000000000055,16.8,26,150,16
+Heavy asymmetric,Fixed-Time,,5044,-2004.599999999997,10.11,23,127,16
+Heavy asymmetric,Fixed-Time,,5045,-2240.599999999998,11.305,19,142,16
+Heavy asymmetric,Fixed-Time,,5046,-2014.7999999999959,10.165,18,131,16
+Heavy asymmetric,Fixed-Time,,5047,-1610.1999999999973,8.135,16,124,16
+Heavy asymmetric,Fixed-Time,,5048,-1532.999999999997,7.755,23,130,16
+Heavy asymmetric,Fixed-Time,,5049,-1293.9999999999975,6.565,13,135,16
+Heavy asymmetric,Fixed-Time,,5050,-1919.7999999999965,9.7,21,141,16
+Heavy asymmetric,Longest-Queue,,5001,-870.999999999998,4.455,9,155,22
+Heavy asymmetric,Longest-Queue,,5002,-561.0000000000002,2.875,7,140,28
+Heavy asymmetric,Longest-Queue,,5003,-496.40000000000106,2.565,8,143,24
+Heavy asymmetric,Longest-Queue,,5004,-547.0000000000007,2.82,9,140,22
+Heavy asymmetric,Longest-Queue,,5005,-1054.499999999997,5.365,12,165,29
+Heavy asymmetric,Longest-Queue,,5006,-792.899999999998,4.045,10,153,29
+Heavy asymmetric,Longest-Queue,,5007,-799.5999999999982,4.09,12,157,26
+Heavy asymmetric,Longest-Queue,,5008,-964.3999999999963,4.905,10,158,30
+Heavy asymmetric,Longest-Queue,,5009,-530.8000000000009,2.73,8,146,28
+Heavy asymmetric,Longest-Queue,,5010,-712.8999999999997,3.645,10,148,27
+Heavy asymmetric,Longest-Queue,,5011,-573.9999999999997,2.95,10,145,26
+Heavy asymmetric,Longest-Queue,,5012,-825.3999999999966,4.205,12,143,26
+Heavy asymmetric,Longest-Queue,,5013,-888.5999999999972,4.535,15,152,24
+Heavy asymmetric,Longest-Queue,,5014,-652.4999999999997,3.365,8,160,23
+Heavy asymmetric,Longest-Queue,,5015,-745.0999999999996,3.81,10,142,23
+Heavy asymmetric,Longest-Queue,,5016,-658.6999999999989,3.39,8,154,23
+Heavy asymmetric,Longest-Queue,,5017,-482.6000000000011,2.49,7,137,24
+Heavy asymmetric,Longest-Queue,,5018,-1475.0999999999972,7.48,17,167,25
+Heavy asymmetric,Longest-Queue,,5019,-756.2000000000002,3.845,16,129,26
+Heavy asymmetric,Longest-Queue,,5020,-1079.6999999999978,5.49,10,159,27
+Heavy asymmetric,Longest-Queue,,5021,-446.10000000000105,2.31,5,137,23
+Heavy asymmetric,Longest-Queue,,5022,-521.7000000000012,2.685,7,144,27
+Heavy asymmetric,Longest-Queue,,5023,-685.7999999999985,3.51,8,151,28
+Heavy asymmetric,Longest-Queue,,5024,-510.5000000000011,2.635,8,135,21
+Heavy asymmetric,Longest-Queue,,5025,-806.599999999999,4.125,9,152,24
+Heavy asymmetric,Longest-Queue,,5026,-494.7000000000012,2.535,8,129,27
+Heavy asymmetric,Longest-Queue,,5027,-524.600000000001,2.705,7,142,24
+Heavy asymmetric,Longest-Queue,,5028,-565.6000000000005,2.91,9,147,26
+Heavy asymmetric,Longest-Queue,,5029,-2004.1999999999962,10.12,22,164,26
+Heavy asymmetric,Longest-Queue,,5030,-842.2999999999979,4.315,13,161,23
+Heavy asymmetric,Longest-Queue,,5031,-576.9000000000004,2.965,7,148,27
+Heavy asymmetric,Longest-Queue,,5032,-536.6000000000006,2.755,8,137,26
+Heavy asymmetric,Longest-Queue,,5033,-642.9999999999986,3.3,10,150,26
+Heavy asymmetric,Longest-Queue,,5034,-675.6999999999987,3.465,9,144,23
+Heavy asymmetric,Longest-Queue,,5035,-619.6999999999998,3.195,10,154,23
+Heavy asymmetric,Longest-Queue,,5036,-942.0999999999981,4.805,11,157,25
+Heavy asymmetric,Longest-Queue,,5037,-734.7,3.765,10,154,25
+Heavy asymmetric,Longest-Queue,,5038,-498.900000000001,2.575,7,138,23
+Heavy asymmetric,Longest-Queue,,5039,-1004.5999999999958,5.1,17,147,28
+Heavy asymmetric,Longest-Queue,,5040,-689.6999999999999,3.53,10,144,25
+Heavy asymmetric,Longest-Queue,,5041,-565.1000000000004,2.895,9,132,25
+Heavy asymmetric,Longest-Queue,,5042,-398.60000000000076,2.06,5,127,24
+Heavy asymmetric,Longest-Queue,,5043,-1166.8999999999965,5.93,12,168,29
+Heavy asymmetric,Longest-Queue,,5044,-626.2999999999995,3.215,7,146,25
+Heavy asymmetric,Longest-Queue,,5045,-1068.9999999999973,5.425,13,150,28
+Heavy asymmetric,Longest-Queue,,5046,-580.8000000000003,2.99,7,146,24
+Heavy asymmetric,Longest-Queue,,5047,-524.4000000000008,2.7,11,133,22
+Heavy asymmetric,Longest-Queue,,5048,-608.0000000000005,3.125,13,140,22
+Heavy asymmetric,Longest-Queue,,5049,-687.1999999999997,3.52,11,144,24
+Heavy asymmetric,Longest-Queue,,5050,-822.5999999999987,4.19,10,152,30
+Heavy asymmetric,Q-learning (final),0,5001,-997.8999999999978,5.095,9,153,19
+Heavy asymmetric,Q-learning (final),0,5002,-545.8000000000002,2.8,8,141,28
+Heavy asymmetric,Q-learning (final),0,5003,-483.400000000001,2.49,9,143,28
+Heavy asymmetric,Q-learning (final),0,5004,-831.2000000000005,4.215,21,124,26
+Heavy asymmetric,Q-learning (final),0,5005,-1167.299999999997,5.95,14,166,21
+Heavy asymmetric,Q-learning (final),0,5006,-1120.7999999999981,5.7,13,151,22
+Heavy asymmetric,Q-learning (final),0,5007,-742.1999999999983,3.805,12,159,26
+Heavy asymmetric,Q-learning (final),0,5008,-685.5999999999992,3.515,10,157,28
+Heavy asymmetric,Q-learning (final),0,5009,-552.8000000000008,2.835,7,146,30
+Heavy asymmetric,Q-learning (final),0,5010,-670.4999999999997,3.435,8,150,27
+Heavy asymmetric,Q-learning (final),0,5011,-593.2000000000004,3.04,10,144,28
+Heavy asymmetric,Q-learning (final),0,5012,-635.3999999999994,3.25,10,143,28
+Heavy asymmetric,Q-learning (final),0,5013,-731.2999999999982,3.74,13,151,27
+Heavy asymmetric,Q-learning (final),0,5014,-759.6999999999995,3.9,9,159,23
+Heavy asymmetric,Q-learning (final),0,5015,-784.6999999999985,4.01,12,144,23
+Heavy asymmetric,Q-learning (final),0,5016,-683.3999999999988,3.51,10,153,24
+Heavy asymmetric,Q-learning (final),0,5017,-469.60000000000105,2.425,7,137,24
+Heavy asymmetric,Q-learning (final),0,5018,-2006.5999999999988,10.125,31,142,20
+Heavy asymmetric,Q-learning (final),0,5019,-659.5000000000003,3.355,15,130,29
+Heavy asymmetric,Q-learning (final),0,5020,-856.1999999999978,4.38,10,159,24
+Heavy asymmetric,Q-learning (final),0,5021,-524.3000000000008,2.69,7,136,27
+Heavy asymmetric,Q-learning (final),0,5022,-618.6999999999997,3.16,8,144,31
+Heavy asymmetric,Q-learning (final),0,5023,-780.7999999999972,3.995,10,151,24
+Heavy asymmetric,Q-learning (final),0,5024,-454.7000000000011,2.35,7,134,23
+Heavy asymmetric,Q-learning (final),0,5025,-767.899999999999,3.925,8,153,27
+Heavy asymmetric,Q-learning (final),0,5026,-426.5000000000012,2.19,7,130,29
+Heavy asymmetric,Q-learning (final),0,5027,-560.8000000000005,2.87,6,141,30
+Heavy asymmetric,Q-learning (final),0,5028,-501.4000000000014,2.585,9,148,28
+Heavy asymmetric,Q-learning (final),0,5029,-2705.000000000001,13.615,34,140,20
+Heavy asymmetric,Q-learning (final),0,5030,-2496.1000000000013,12.55,32,132,25
+Heavy asymmetric,Q-learning (final),0,5031,-577.7000000000005,2.96,7,149,31
+Heavy asymmetric,Q-learning (final),0,5032,-480.90000000000094,2.465,7,138,31
+Heavy asymmetric,Q-learning (final),0,5033,-558.3000000000001,2.87,8,151,29
+Heavy asymmetric,Q-learning (final),0,5034,-620.6999999999996,3.185,9,144,25
+Heavy asymmetric,Q-learning (final),0,5035,-636.8999999999999,3.275,10,153,25
+Heavy asymmetric,Q-learning (final),0,5036,-852.8999999999978,4.365,9,158,23
+Heavy asymmetric,Q-learning (final),0,5037,-808.3999999999997,4.14,12,148,20
+Heavy asymmetric,Q-learning (final),0,5038,-564.9000000000001,2.895,7,138,27
+Heavy asymmetric,Q-learning (final),0,5039,-4553.100000000006,22.815,32,87,15
+Heavy asymmetric,Q-learning (final),0,5040,-657.1000000000004,3.365,10,142,25
+Heavy asymmetric,Q-learning (final),0,5041,-469.80000000000115,2.41,7,131,28
+Heavy asymmetric,Q-learning (final),0,5042,-297.30000000000064,1.535,6,126,31
+Heavy asymmetric,Q-learning (final),0,5043,-3648.2000000000057,18.325,33,134,20
+Heavy asymmetric,Q-learning (final),0,5044,-507.20000000000107,2.615,6,144,26
+Heavy asymmetric,Q-learning (final),0,5045,-921.9999999999974,4.705,12,150,22
+Heavy asymmetric,Q-learning (final),0,5046,-600.7000000000004,3.08,7,144,27
+Heavy asymmetric,Q-learning (final),0,5047,-1532.4,7.715,30,103,20
+Heavy asymmetric,Q-learning (final),0,5048,-606.8000000000005,3.11,11,141,26
+Heavy asymmetric,Q-learning (final),0,5049,-716.999999999999,3.67,9,145,24
+Heavy asymmetric,Q-learning (final),0,5050,-789.399999999999,4.03,9,153,28
+Heavy asymmetric,Q-learning (final),1,5001,-913.4999999999985,4.655,11,150,25
+Heavy asymmetric,Q-learning (final),1,5002,-553.5000000000006,2.835,8,140,29
+Heavy asymmetric,Q-learning (final),1,5003,-601.8999999999999,3.08,9,143,29
+Heavy asymmetric,Q-learning (final),1,5004,-683.2999999999998,3.485,13,136,27
+Heavy asymmetric,Q-learning (final),1,5005,-862.2999999999977,4.415,10,166,25
+Heavy asymmetric,Q-learning (final),1,5006,-653.799999999999,3.36,9,156,26
+Heavy asymmetric,Q-learning (final),1,5007,-731.3999999999983,3.75,12,158,26
+Heavy asymmetric,Q-learning (final),1,5008,-841.3999999999974,4.295,10,158,28
+Heavy asymmetric,Q-learning (final),1,5009,-594.6,3.045,8,147,30
+Heavy asymmetric,Q-learning (final),1,5010,-659.5,3.375,8,150,29
+Heavy asymmetric,Q-learning (final),1,5011,-547.5000000000007,2.81,10,145,29
+Heavy asymmetric,Q-learning (final),1,5012,-726.3999999999978,3.7,10,143,30
+Heavy asymmetric,Q-learning (final),1,5013,-937.3999999999974,4.775,14,153,26
+Heavy asymmetric,Q-learning (final),1,5014,-812.2999999999973,4.16,8,161,25
+Heavy asymmetric,Q-learning (final),1,5015,-915.8999999999982,4.66,12,143,25
+Heavy asymmetric,Q-learning (final),1,5016,-554.4,2.86,7,153,26
+Heavy asymmetric,Q-learning (final),1,5017,-454.6000000000011,2.345,6,137,26
+Heavy asymmetric,Q-learning (final),1,5018,-1581.8999999999978,8.005,19,158,25
+Heavy asymmetric,Q-learning (final),1,5019,-687.4000000000005,3.5,14,128,26
+Heavy asymmetric,Q-learning (final),1,5020,-805.9999999999983,4.13,8,160,24
+Heavy asymmetric,Q-learning (final),1,5021,-596.4000000000002,3.045,11,133,28
+Heavy asymmetric,Q-learning (final),1,5022,-506.70000000000107,2.6,6,144,31
+Heavy asymmetric,Q-learning (final),1,5023,-633.7999999999998,3.25,7,151,28
+Heavy asymmetric,Q-learning (final),1,5024,-481.70000000000107,2.475,8,134,27
+Heavy asymmetric,Q-learning (final),1,5025,-727.3999999999994,3.725,8,153,26
+Heavy asymmetric,Q-learning (final),1,5026,-441.0000000000012,2.265,7,130,28
+Heavy asymmetric,Q-learning (final),1,5027,-501.8000000000012,2.58,7,141,28
+Heavy asymmetric,Q-learning (final),1,5028,-458.4000000000013,2.375,9,148,26
+Heavy asymmetric,Q-learning (final),1,5029,-1443.4999999999966,7.33,17,170,23
+Heavy asymmetric,Q-learning (final),1,5030,-1017.4999999999981,5.185,13,160,25
+Heavy asymmetric,Q-learning (final),1,5031,-585.7000000000004,3.0,7,149,31
+Heavy asymmetric,Q-learning (final),1,5032,-531.6000000000007,2.72,7,137,30
+Heavy asymmetric,Q-learning (final),1,5033,-480.3000000000011,2.48,7,151,29
+Heavy asymmetric,Q-learning (final),1,5034,-616.3999999999999,3.16,9,143,26
+Heavy asymmetric,Q-learning (final),1,5035,-683.5999999999996,3.505,10,152,26
+Heavy asymmetric,Q-learning (final),1,5036,-1014.8999999999976,5.17,13,158,25
+Heavy asymmetric,Q-learning (final),1,5037,-646.9000000000001,3.33,9,158,25
+Heavy asymmetric,Q-learning (final),1,5038,-666.0,3.395,11,135,28
+Heavy asymmetric,Q-learning (final),1,5039,-886.299999999996,4.51,17,146,27
+Heavy asymmetric,Q-learning (final),1,5040,-767.3999999999995,3.915,11,143,26
+Heavy asymmetric,Q-learning (final),1,5041,-433.80000000000115,2.23,7,131,28
+Heavy asymmetric,Q-learning (final),1,5042,-323.30000000000064,1.665,6,126,31
+Heavy asymmetric,Q-learning (final),1,5043,-4436.80000000001,22.27,31,141,22
+Heavy asymmetric,Q-learning (final),1,5044,-572.5000000000003,2.94,8,145,27
+Heavy asymmetric,Q-learning (final),1,5045,-781.9999999999981,3.99,9,150,28
+Heavy asymmetric,Q-learning (final),1,5046,-620.7000000000003,3.18,7,144,27
+Heavy asymmetric,Q-learning (final),1,5047,-448.90000000000083,2.31,10,133,27
+Heavy asymmetric,Q-learning (final),1,5048,-589.6000000000006,3.03,11,142,24
+Heavy asymmetric,Q-learning (final),1,5049,-621.4999999999998,3.185,9,145,27
+Heavy asymmetric,Q-learning (final),1,5050,-753.8999999999991,3.85,9,153,29
+Heavy asymmetric,Q-learning (final),2,5001,-730.1999999999989,3.745,8,154,24
+Heavy asymmetric,Q-learning (final),2,5002,-546.0000000000007,2.8,7,140,28
+Heavy asymmetric,Q-learning (final),2,5003,-570.9000000000002,2.93,9,143,27
+Heavy asymmetric,Q-learning (final),2,5004,-627.9000000000003,3.21,9,138,27
+Heavy asymmetric,Q-learning (final),2,5005,-1091.2999999999968,5.56,13,166,25
+Heavy asymmetric,Q-learning (final),2,5006,-724.7999999999981,3.71,11,156,28
+Heavy asymmetric,Q-learning (final),2,5007,-865.0999999999973,4.42,13,157,25
+Heavy asymmetric,Q-learning (final),2,5008,-967.3999999999959,4.93,10,158,26
+Heavy asymmetric,Q-learning (final),2,5009,-555.6000000000007,2.855,7,147,28
+Heavy asymmetric,Q-learning (final),2,5010,-783.6999999999988,4.01,10,149,23
+Heavy asymmetric,Q-learning (final),2,5011,-670.6999999999989,3.425,14,144,29
+Heavy asymmetric,Q-learning (final),2,5012,-4432.300000000006,22.205,31,91,19
+Heavy asymmetric,Q-learning (final),2,5013,-1516.6999999999966,7.68,19,154,23
+Heavy asymmetric,Q-learning (final),2,5014,-787.399999999999,4.03,9,158,26
+Heavy asymmetric,Q-learning (final),2,5015,-742.7999999999995,3.8,10,141,22
+Heavy asymmetric,Q-learning (final),2,5016,-571.3999999999995,2.945,7,153,26
+Heavy asymmetric,Q-learning (final),2,5017,-461.60000000000105,2.38,6,137,26
+Heavy asymmetric,Q-learning (final),2,5018,-1435.1999999999975,7.285,18,169,24
+Heavy asymmetric,Q-learning (final),2,5019,-742.5000000000005,3.775,17,125,25
+Heavy asymmetric,Q-learning (final),2,5020,-911.9999999999977,4.66,11,160,24
+Heavy asymmetric,Q-learning (final),2,5021,-551.2000000000006,2.82,8,134,28
+Heavy asymmetric,Q-learning (final),2,5022,-536.7000000000007,2.755,7,144,29
+Heavy asymmetric,Q-learning (final),2,5023,-669.799999999999,3.43,8,151,28
+Heavy asymmetric,Q-learning (final),2,5024,-481.00000000000114,2.48,7,135,24
+Heavy asymmetric,Q-learning (final),2,5025,-767.0999999999991,3.92,8,152,27
+Heavy asymmetric,Q-learning (final),2,5026,-482.2000000000012,2.47,8,129,28
+Heavy asymmetric,Q-learning (final),2,5027,-544.6000000000006,2.8,7,142,26
+Heavy asymmetric,Q-learning (final),2,5028,-696.7999999999988,3.56,9,146,28
+Heavy asymmetric,Q-learning (final),2,5029,-2704.5,13.61,28,145,23
+Heavy asymmetric,Q-learning (final),2,5030,-1019.4999999999981,5.195,13,160,25
+Heavy asymmetric,Q-learning (final),2,5031,-641.0999999999995,3.28,6,147,29
+Heavy asymmetric,Q-learning (final),2,5032,-594.5999999999999,3.04,11,137,28
+Heavy asymmetric,Q-learning (final),2,5033,-602.1999999999996,3.09,9,149,28
+Heavy asymmetric,Q-learning (final),2,5034,-750.3999999999976,3.835,9,143,24
+Heavy asymmetric,Q-learning (final),2,5035,-752.0999999999989,3.845,10,152,27
+Heavy asymmetric,Q-learning (final),2,5036,-1129.3999999999976,5.755,12,158,20
+Heavy asymmetric,Q-learning (final),2,5037,-758.8999999999991,3.885,9,153,25
+Heavy asymmetric,Q-learning (final),2,5038,-564.4000000000003,2.89,7,138,28
+Heavy asymmetric,Q-learning (final),2,5039,-788.1999999999966,4.03,15,149,24
+Heavy asymmetric,Q-learning (final),2,5040,-658.7000000000003,3.37,10,144,27
+Heavy asymmetric,Q-learning (final),2,5041,-484.10000000000116,2.485,8,132,27
+Heavy asymmetric,Q-learning (final),2,5042,-419.10000000000093,2.15,6,127,29
+Heavy asymmetric,Q-learning (final),2,5043,-1343.9999999999966,6.835,12,165,20
+Heavy asymmetric,Q-learning (final),2,5044,-598.5,3.07,8,145,27
+Heavy asymmetric,Q-learning (final),2,5045,-880.6999999999977,4.495,10,149,23
+Heavy asymmetric,Q-learning (final),2,5046,-610.8000000000002,3.135,9,146,26
+Heavy asymmetric,Q-learning (final),2,5047,-592.1999999999996,3.035,12,134,24
+Heavy asymmetric,Q-learning (final),2,5048,-627.5000000000003,3.215,12,140,25
+Heavy asymmetric,Q-learning (final),2,5049,-790.3999999999994,4.03,10,143,26
+Heavy asymmetric,Q-learning (final),2,5050,-855.0999999999983,4.36,9,152,27
+Reversed (EW busier),Fixed-Time,,5001,-861.7999999999989,4.39,12,121,16
+Reversed (EW busier),Fixed-Time,,5002,-658.5999999999992,3.355,9,102,16
+Reversed (EW busier),Fixed-Time,,5003,-666.1999999999991,3.395,12,104,16
+Reversed (EW busier),Fixed-Time,,5004,-717.9999999999999,3.65,11,100,16
+Reversed (EW busier),Fixed-Time,,5005,-520.6000000000006,2.675,7,112,16
+Reversed (EW busier),Fixed-Time,,5006,-702.1999999999989,3.585,9,114,16
+Reversed (EW busier),Fixed-Time,,5007,-602.8000000000005,3.08,11,106,16
+Reversed (EW busier),Fixed-Time,,5008,-905.5999999999983,4.605,10,117,16
+Reversed (EW busier),Fixed-Time,,5009,-532.8000000000005,2.73,6,106,16
+Reversed (EW busier),Fixed-Time,,5010,-427.6000000000008,2.195,7,97,16
+Reversed (EW busier),Fixed-Time,,5011,-729.5999999999992,3.72,8,112,16
+Reversed (EW busier),Fixed-Time,,5012,-557.6000000000001,2.85,9,102,16
+Reversed (EW busier),Fixed-Time,,5013,-744.5999999999985,3.8,9,117,16
+Reversed (EW busier),Fixed-Time,,5014,-814.1999999999989,4.145,11,114,16
+Reversed (EW busier),Fixed-Time,,5015,-685.3999999999992,3.5,9,113,16
+Reversed (EW busier),Fixed-Time,,5016,-655.7999999999997,3.35,8,111,16
+Reversed (EW busier),Fixed-Time,,5017,-587.2,2.995,7,99,16
+Reversed (EW busier),Fixed-Time,,5018,-1307.5999999999974,6.635,14,137,16
+Reversed (EW busier),Fixed-Time,,5019,-556.4000000000003,2.835,9,93,16
+Reversed (EW busier),Fixed-Time,,5020,-813.1999999999985,4.15,10,124,16
+Reversed (EW busier),Fixed-Time,,5021,-522.4000000000005,2.665,8,93,16
+Reversed (EW busier),Fixed-Time,,5022,-718.3999999999983,3.655,11,103,16
+Reversed (EW busier),Fixed-Time,,5023,-569.8000000000002,2.915,8,106,16
+Reversed (EW busier),Fixed-Time,,5024,-563.1999999999998,2.885,9,109,16
+Reversed (EW busier),Fixed-Time,,5025,-712.7999999999992,3.64,10,116,16
+Reversed (EW busier),Fixed-Time,,5026,-532.6000000000005,2.72,8,97,16
+Reversed (EW busier),Fixed-Time,,5027,-634.0,3.24,9,110,16
+Reversed (EW busier),Fixed-Time,,5028,-491.4000000000008,2.515,8,98,16
+Reversed (EW busier),Fixed-Time,,5029,-986.599999999998,5.025,11,132,16
+Reversed (EW busier),Fixed-Time,,5030,-605.1999999999999,3.105,6,119,16
+Reversed (EW busier),Fixed-Time,,5031,-514.8000000000008,2.635,7,101,16
+Reversed (EW busier),Fixed-Time,,5032,-583.5999999999999,2.98,8,102,16
+Reversed (EW busier),Fixed-Time,,5033,-859.1999999999975,4.38,9,124,16
+Reversed (EW busier),Fixed-Time,,5034,-651.9999999999995,3.33,8,110,16
+Reversed (EW busier),Fixed-Time,,5035,-650.9999999999993,3.335,8,120,16
+Reversed (EW busier),Fixed-Time,,5036,-455.00000000000085,2.34,6,105,16
+Reversed (EW busier),Fixed-Time,,5037,-644.9999999999997,3.29,9,105,16
+Reversed (EW busier),Fixed-Time,,5038,-526.0000000000007,2.675,8,85,16
+Reversed (EW busier),Fixed-Time,,5039,-611.3999999999999,3.12,9,103,16
+Reversed (EW busier),Fixed-Time,,5040,-570.4000000000003,2.915,7,103,16
+Reversed (EW busier),Fixed-Time,,5041,-479.8000000000007,2.445,8,86,16
+Reversed (EW busier),Fixed-Time,,5042,-517.0000000000006,2.635,8,90,16
+Reversed (EW busier),Fixed-Time,,5043,-781.9999999999989,3.995,9,125,16
+Reversed (EW busier),Fixed-Time,,5044,-701.9999999999995,3.575,10,105,16
+Reversed (EW busier),Fixed-Time,,5045,-819.7999999999985,4.18,10,121,16
+Reversed (EW busier),Fixed-Time,,5046,-612.9999999999995,3.135,8,110,16
+Reversed (EW busier),Fixed-Time,,5047,-606.3999999999997,3.09,7,98,16
+Reversed (EW busier),Fixed-Time,,5048,-718.9999999999993,3.665,9,110,16
+Reversed (EW busier),Fixed-Time,,5049,-710.199999999999,3.625,11,114,16
+Reversed (EW busier),Fixed-Time,,5050,-620.0000000000001,3.17,8,110,16
+Reversed (EW busier),Longest-Queue,,5001,-538.6000000000004,2.755,8,127,26
+Reversed (EW busier),Longest-Queue,,5002,-317.4000000000005,1.635,5,103,22
+Reversed (EW busier),Longest-Queue,,5003,-348.40000000000055,1.795,6,103,20
+Reversed (EW busier),Longest-Queue,,5004,-399.20000000000067,2.045,6,104,22
+Reversed (EW busier),Longest-Queue,,5005,-292.3000000000007,1.515,4,111,23
+Reversed (EW busier),Longest-Queue,,5006,-356.3000000000008,1.845,8,116,21
+Reversed (EW busier),Longest-Queue,,5007,-369.6000000000007,1.895,8,107,24
+Reversed (EW busier),Longest-Queue,,5008,-452.10000000000093,2.32,7,122,25
+Reversed (EW busier),Longest-Queue,,5009,-321.3000000000006,1.655,5,106,23
+Reversed (EW busier),Longest-Queue,,5010,-291.6000000000005,1.5,5,97,22
+Reversed (EW busier),Longest-Queue,,5011,-380.9000000000007,1.965,7,113,21
+Reversed (EW busier),Longest-Queue,,5012,-374.8000000000008,1.93,7,101,18
+Reversed (EW busier),Longest-Queue,,5013,-360.4000000000006,1.87,6,118,20
+Reversed (EW busier),Longest-Queue,,5014,-379.80000000000075,1.96,6,116,22
+Reversed (EW busier),Longest-Queue,,5015,-385.00000000000074,1.975,5,115,26
+Reversed (EW busier),Longest-Queue,,5016,-296.10000000000076,1.545,5,112,19
+Reversed (EW busier),Longest-Queue,,5017,-332.50000000000057,1.71,6,100,21
+Reversed (EW busier),Longest-Queue,,5018,-746.6999999999991,3.815,9,144,25
+Reversed (EW busier),Longest-Queue,,5019,-328.50000000000045,1.69,6,95,19
+Reversed (EW busier),Longest-Queue,,5020,-405.90000000000094,2.105,7,128,21
+Reversed (EW busier),Longest-Queue,,5021,-300.3000000000006,1.54,4,96,23
+Reversed (EW busier),Longest-Queue,,5022,-345.4000000000007,1.775,6,103,22
+Reversed (EW busier),Longest-Queue,,5023,-326.8000000000007,1.68,5,106,24
+Reversed (EW busier),Longest-Queue,,5024,-322.2000000000007,1.665,6,109,22
+Reversed (EW busier),Longest-Queue,,5025,-388.0000000000008,2.0,6,120,24
+Reversed (EW busier),Longest-Queue,,5026,-250.90000000000052,1.31,4,98,17
+Reversed (EW busier),Longest-Queue,,5027,-359.4000000000008,1.845,5,113,26
+Reversed (EW busier),Longest-Queue,,5028,-327.00000000000074,1.685,7,100,20
+Reversed (EW busier),Longest-Queue,,5029,-492.3000000000009,2.535,7,136,25
+Reversed (EW busier),Longest-Queue,,5030,-350.0000000000008,1.8,6,120,28
+Reversed (EW busier),Longest-Queue,,5031,-297.5000000000006,1.54,6,100,19
+Reversed (EW busier),Longest-Queue,,5032,-312.9000000000007,1.62,8,103,19
+Reversed (EW busier),Longest-Queue,,5033,-387.50000000000074,2.01,5,130,23
+Reversed (EW busier),Longest-Queue,,5034,-387.2000000000008,1.985,6,109,24
+Reversed (EW busier),Longest-Queue,,5035,-499.90000000000106,2.565,8,123,23
+Reversed (EW busier),Longest-Queue,,5036,-284.1000000000005,1.47,6,107,23
+Reversed (EW busier),Longest-Queue,,5037,-350.40000000000083,1.805,7,108,22
+Reversed (EW busier),Longest-Queue,,5038,-269.4000000000005,1.39,4,88,18
+Reversed (EW busier),Longest-Queue,,5039,-328.50000000000074,1.7,5,105,19
+Reversed (EW busier),Longest-Queue,,5040,-320.3000000000005,1.65,6,106,23
+Reversed (EW busier),Longest-Queue,,5041,-217.80000000000024,1.135,4,86,16
+Reversed (EW busier),Longest-Queue,,5042,-291.50000000000057,1.49,5,90,23
+Reversed (EW busier),Longest-Queue,,5043,-372.5000000000008,1.925,5,125,25
+Reversed (EW busier),Longest-Queue,,5044,-320.8000000000006,1.655,6,106,22
+Reversed (EW busier),Longest-Queue,,5045,-423.30000000000103,2.175,7,126,27
+Reversed (EW busier),Longest-Queue,,5046,-373.1000000000007,1.92,5,112,23
+Reversed (EW busier),Longest-Queue,,5047,-275.8000000000004,1.43,5,101,20
+Reversed (EW busier),Longest-Queue,,5048,-370.4000000000006,1.91,6,113,22
+Reversed (EW busier),Longest-Queue,,5049,-354.5000000000009,1.84,7,115,19
+Reversed (EW busier),Longest-Queue,,5050,-331.8000000000008,1.715,6,111,22
+Reversed (EW busier),Q-learning (final),0,5001,-416.0000000000007,2.13,7,125,30
+Reversed (EW busier),Q-learning (final),0,5002,-291.60000000000053,1.485,5,102,30
+Reversed (EW busier),Q-learning (final),0,5003,-347.4000000000005,1.765,7,103,30
+Reversed (EW busier),Q-learning (final),0,5004,-318.00000000000057,1.615,6,105,32
+Reversed (EW busier),Q-learning (final),0,5005,-345.30000000000064,1.755,6,111,33
+Reversed (EW busier),Q-learning (final),0,5006,-304.80000000000075,1.58,6,116,24
+Reversed (EW busier),Q-learning (final),0,5007,-253.00000000000063,1.3,8,110,30
+Reversed (EW busier),Q-learning (final),0,5008,-401.1000000000009,2.05,6,122,31
+Reversed (EW busier),Q-learning (final),0,5009,-309.30000000000047,1.565,5,106,35
+Reversed (EW busier),Q-learning (final),0,5010,-248.90000000000057,1.26,5,98,33
+Reversed (EW busier),Q-learning (final),0,5011,-327.70000000000056,1.68,8,114,29
+Reversed (EW busier),Q-learning (final),0,5012,-346.6000000000009,1.76,9,102,30
+Reversed (EW busier),Q-learning (final),0,5013,-431.20000000000084,2.21,7,119,26
+Reversed (EW busier),Q-learning (final),0,5014,-453.8000000000009,2.31,6,116,30
+Reversed (EW busier),Q-learning (final),0,5015,-332.0000000000007,1.715,5,115,24
+Reversed (EW busier),Q-learning (final),0,5016,-293.90000000000066,1.515,5,113,27
+Reversed (EW busier),Q-learning (final),0,5017,-255.3000000000003,1.315,5,101,25
+Reversed (EW busier),Q-learning (final),0,5018,-787.8999999999988,4.03,10,143,21
+Reversed (EW busier),Q-learning (final),0,5019,-287.7000000000004,1.46,5,94,29
+Reversed (EW busier),Q-learning (final),0,5020,-538.9000000000008,2.75,8,128,29
+Reversed (EW busier),Q-learning (final),0,5021,-261.30000000000047,1.325,5,96,31
+Reversed (EW busier),Q-learning (final),0,5022,-315.6000000000007,1.61,6,102,28
+Reversed (EW busier),Q-learning (final),0,5023,-337.6000000000007,1.715,6,107,32
+Reversed (EW busier),Q-learning (final),0,5024,-395.2000000000008,2.01,7,109,30
+Reversed (EW busier),Q-learning (final),0,5025,-415.4000000000009,2.115,7,118,32
+Reversed (EW busier),Q-learning (final),0,5026,-273.9000000000005,1.395,5,98,29
+Reversed (EW busier),Q-learning (final),0,5027,-361.4000000000007,1.84,6,113,32
+Reversed (EW busier),Q-learning (final),0,5028,-288.5000000000007,1.465,7,100,31
+Reversed (EW busier),Q-learning (final),0,5029,-422.500000000001,2.175,7,135,29
+Reversed (EW busier),Q-learning (final),0,5030,-337.20000000000084,1.72,5,119,34
+Reversed (EW busier),Q-learning (final),0,5031,-269.0000000000007,1.37,6,100,30
+Reversed (EW busier),Q-learning (final),0,5032,-265.70000000000044,1.365,5,104,27
+Reversed (EW busier),Q-learning (final),0,5033,-397.2000000000009,2.04,5,129,30
+Reversed (EW busier),Q-learning (final),0,5034,-407.40000000000083,2.055,7,108,36
+Reversed (EW busier),Q-learning (final),0,5035,-420.100000000001,2.15,7,122,29
+Reversed (EW busier),Q-learning (final),0,5036,-266.1000000000006,1.36,5,107,31
+Reversed (EW busier),Q-learning (final),0,5037,-330.1000000000008,1.69,7,107,27
+Reversed (EW busier),Q-learning (final),0,5038,-303.4000000000005,1.525,6,88,32
+Reversed (EW busier),Q-learning (final),0,5039,-340.4000000000009,1.74,8,103,26
+Reversed (EW busier),Q-learning (final),0,5040,-314.8000000000006,1.605,6,106,30
+Reversed (EW busier),Q-learning (final),0,5041,-196.8000000000003,1.005,5,86,26
+Reversed (EW busier),Q-learning (final),0,5042,-207.80000000000035,1.05,5,91,32
+Reversed (EW busier),Q-learning (final),0,5043,-426.30000000000103,2.18,5,126,31
+Reversed (EW busier),Q-learning (final),0,5044,-264.50000000000034,1.35,4,105,31
+Reversed (EW busier),Q-learning (final),0,5045,-445.10000000000093,2.265,7,122,33
+Reversed (EW busier),Q-learning (final),0,5046,-368.10000000000065,1.875,6,112,31
+Reversed (EW busier),Q-learning (final),0,5047,-229.00000000000023,1.17,5,100,30
+Reversed (EW busier),Q-learning (final),0,5048,-379.30000000000064,1.93,6,111,31
+Reversed (EW busier),Q-learning (final),0,5049,-361.80000000000086,1.855,8,116,28
+Reversed (EW busier),Q-learning (final),0,5050,-344.8000000000007,1.765,7,111,28
+Reversed (EW busier),Q-learning (final),1,5001,-460.5000000000007,2.355,7,125,29
+Reversed (EW busier),Q-learning (final),1,5002,-365.0000000000007,1.845,6,100,32
+Reversed (EW busier),Q-learning (final),1,5003,-370.6000000000006,1.88,7,102,30
+Reversed (EW busier),Q-learning (final),1,5004,-420.7000000000008,2.135,6,104,29
+Reversed (EW busier),Q-learning (final),1,5005,-321.30000000000064,1.645,5,111,29
+Reversed (EW busier),Q-learning (final),1,5006,-344.80000000000075,1.77,6,116,28
+Reversed (EW busier),Q-learning (final),1,5007,-285.2000000000006,1.465,8,109,28
+Reversed (EW busier),Q-learning (final),1,5008,-399.1000000000009,2.045,6,122,29
+Reversed (EW busier),Q-learning (final),1,5009,-329.1000000000006,1.675,6,107,31
+Reversed (EW busier),Q-learning (final),1,5010,-329.4000000000006,1.665,6,98,32
+Reversed (EW busier),Q-learning (final),1,5011,-299.90000000000055,1.545,6,113,27
+Reversed (EW busier),Q-learning (final),1,5012,-347.6000000000008,1.765,7,102,30
+Reversed (EW busier),Q-learning (final),1,5013,-404.7000000000007,2.075,8,119,27
+Reversed (EW busier),Q-learning (final),1,5014,-423.8000000000008,2.16,6,116,30
+Reversed (EW busier),Q-learning (final),1,5015,-353.90000000000066,1.815,7,113,27
+Reversed (EW busier),Q-learning (final),1,5016,-314.90000000000066,1.62,5,113,27
+Reversed (EW busier),Q-learning (final),1,5017,-365.50000000000057,1.855,6,100,29
+Reversed (EW busier),Q-learning (final),1,5018,-1131.8999999999994,5.745,23,133,19
+Reversed (EW busier),Q-learning (final),1,5019,-290.50000000000034,1.475,5,95,29
+Reversed (EW busier),Q-learning (final),1,5020,-413.90000000000083,2.125,6,128,29
+Reversed (EW busier),Q-learning (final),1,5021,-267.5000000000004,1.36,5,95,29
+Reversed (EW busier),Q-learning (final),1,5022,-325.8000000000007,1.66,6,101,28
+Reversed (EW busier),Q-learning (final),1,5023,-355.6000000000008,1.805,5,107,32
+Reversed (EW busier),Q-learning (final),1,5024,-414.6000000000008,2.105,8,107,30
+Reversed (EW busier),Q-learning (final),1,5025,-447.9000000000009,2.275,7,118,33
+Reversed (EW busier),Q-learning (final),1,5026,-249.90000000000052,1.275,4,98,29
+Reversed (EW busier),Q-learning (final),1,5027,-352.4000000000008,1.795,6,113,32
+Reversed (EW busier),Q-learning (final),1,5028,-331.50000000000074,1.68,7,100,31
+Reversed (EW busier),Q-learning (final),1,5029,-476.30000000000103,2.445,7,136,29
+Reversed (EW busier),Q-learning (final),1,5030,-343.70000000000084,1.755,5,119,33
+Reversed (EW busier),Q-learning (final),1,5031,-286.00000000000074,1.455,6,100,30
+Reversed (EW busier),Q-learning (final),1,5032,-319.9000000000006,1.63,6,103,29
+Reversed (EW busier),Q-learning (final),1,5033,-455.5000000000009,2.335,6,130,29
+Reversed (EW busier),Q-learning (final),1,5034,-412.90000000000083,2.09,8,108,33
+Reversed (EW busier),Q-learning (final),1,5035,-540.4000000000004,2.755,7,123,28
+Reversed (EW busier),Q-learning (final),1,5036,-316.1000000000006,1.61,6,107,31
+Reversed (EW busier),Q-learning (final),1,5037,-329.7000000000008,1.69,5,109,27
+Reversed (EW busier),Q-learning (final),1,5038,-280.1000000000004,1.41,6,87,31
+Reversed (EW busier),Q-learning (final),1,5039,-311.1000000000007,1.59,6,107,29
+Reversed (EW busier),Q-learning (final),1,5040,-340.80000000000064,1.735,7,106,30
+Reversed (EW busier),Q-learning (final),1,5041,-234.50000000000045,1.185,5,85,29
+Reversed (EW busier),Q-learning (final),1,5042,-228.8000000000004,1.155,5,91,32
+Reversed (EW busier),Q-learning (final),1,5043,-352.5000000000008,1.815,6,125,29
+Reversed (EW busier),Q-learning (final),1,5044,-263.50000000000045,1.35,5,105,29
+Reversed (EW busier),Q-learning (final),1,5045,-356.3000000000009,1.835,6,126,29
+Reversed (EW busier),Q-learning (final),1,5046,-371.1000000000007,1.89,5,112,31
+Reversed (EW busier),Q-learning (final),1,5047,-289.20000000000056,1.47,5,99,30
+Reversed (EW busier),Q-learning (final),1,5048,-364.3000000000007,1.86,5,111,29
+Reversed (EW busier),Q-learning (final),1,5049,-357.0000000000008,1.825,6,115,30
+Reversed (EW busier),Q-learning (final),1,5050,-349.80000000000075,1.79,7,111,28
+Reversed (EW busier),Q-learning (final),2,5001,-509.60000000000093,2.61,7,127,26
+Reversed (EW busier),Q-learning (final),2,5002,-368.5000000000007,1.88,6,100,25
+Reversed (EW busier),Q-learning (final),2,5003,-332.4000000000004,1.705,6,103,24
+Reversed (EW busier),Q-learning (final),2,5004,-372.9000000000006,1.9,6,103,27
+Reversed (EW busier),Q-learning (final),2,5005,-281.60000000000053,1.455,5,112,26
+Reversed (EW busier),Q-learning (final),2,5006,-389.80000000000075,2.0,7,116,26
+Reversed (EW busier),Q-learning (final),2,5007,-342.10000000000065,1.755,8,107,25
+Reversed (EW busier),Q-learning (final),2,5008,-462.10000000000093,2.365,6,122,27
+Reversed (EW busier),Q-learning (final),2,5009,-340.8000000000007,1.74,5,106,28
+Reversed (EW busier),Q-learning (final),2,5010,-323.90000000000055,1.655,5,98,25
+Reversed (EW busier),Q-learning (final),2,5011,-422.4000000000007,2.16,7,113,26
+Reversed (EW busier),Q-learning (final),2,5012,-385.60000000000076,1.97,7,102,24
+Reversed (EW busier),Q-learning (final),2,5013,-436.70000000000084,2.24,8,119,25
+Reversed (EW busier),Q-learning (final),2,5014,-398.50000000000085,2.04,6,115,27
+Reversed (EW busier),Q-learning (final),2,5015,-339.60000000000076,1.755,6,117,24
+Reversed (EW busier),Q-learning (final),2,5016,-371.6000000000007,1.905,6,112,26
+Reversed (EW busier),Q-learning (final),2,5017,-352.00000000000057,1.8,6,100,24
+Reversed (EW busier),Q-learning (final),2,5018,-714.3999999999992,3.65,9,143,26
+Reversed (EW busier),Q-learning (final),2,5019,-312.3000000000005,1.59,5,96,27
+Reversed (EW busier),Q-learning (final),2,5020,-421.60000000000093,2.17,7,127,26
+Reversed (EW busier),Q-learning (final),2,5021,-309.8000000000004,1.585,5,96,24
+Reversed (EW busier),Q-learning (final),2,5022,-399.10000000000076,2.03,6,102,27
+Reversed (EW busier),Q-learning (final),2,5023,-374.6000000000008,1.91,6,107,28
+Reversed (EW busier),Q-learning (final),2,5024,-412.6000000000009,2.11,7,107,24
+Reversed (EW busier),Q-learning (final),2,5025,-471.9000000000009,2.41,7,118,27
+Reversed (EW busier),Q-learning (final),2,5026,-348.60000000000053,1.78,7,97,24
+Reversed (EW busier),Q-learning (final),2,5027,-352.4000000000009,1.81,6,113,26
+Reversed (EW busier),Q-learning (final),2,5028,-295.20000000000067,1.51,7,99,26
+Reversed (EW busier),Q-learning (final),2,5029,-498.5000000000011,2.56,7,135,27
+Reversed (EW busier),Q-learning (final),2,5030,-389.0000000000009,1.995,5,120,28
+Reversed (EW busier),Q-learning (final),2,5031,-352.20000000000067,1.8,6,99,24
+Reversed (EW busier),Q-learning (final),2,5032,-351.7000000000008,1.81,7,104,21
+Reversed (EW busier),Q-learning (final),2,5033,-425.50000000000085,2.195,6,130,25
+Reversed (EW busier),Q-learning (final),2,5034,-417.40000000000083,2.125,7,108,28
+Reversed (EW busier),Q-learning (final),2,5035,-542.4000000000004,2.765,9,123,28
+Reversed (EW busier),Q-learning (final),2,5036,-385.1000000000007,1.965,6,107,27
+Reversed (EW busier),Q-learning (final),2,5037,-388.70000000000084,1.99,6,109,25
+Reversed (EW busier),Q-learning (final),2,5038,-327.40000000000055,1.655,5,88,28
+Reversed (EW busier),Q-learning (final),2,5039,-361.70000000000084,1.85,7,104,25
+Reversed (EW busier),Q-learning (final),2,5040,-322.8000000000006,1.66,6,106,24
+Reversed (EW busier),Q-learning (final),2,5041,-268.80000000000047,1.37,6,86,24
+Reversed (EW busier),Q-learning (final),2,5042,-298.80000000000047,1.52,4,91,26
+Reversed (EW busier),Q-learning (final),2,5043,-482.70000000000084,2.465,6,124,29
+Reversed (EW busier),Q-learning (final),2,5044,-393.50000000000085,2.01,6,105,25
+Reversed (EW busier),Q-learning (final),2,5045,-430.7000000000009,2.215,7,124,25
+Reversed (EW busier),Q-learning (final),2,5046,-437.1000000000009,2.225,7,112,29
+Reversed (EW busier),Q-learning (final),2,5047,-366.5000000000007,1.86,6,100,29
+Reversed (EW busier),Q-learning (final),2,5048,-388.40000000000083,1.985,6,113,28
+Reversed (EW busier),Q-learning (final),2,5049,-395.80000000000086,2.03,6,116,26
+Reversed (EW busier),Q-learning (final),2,5050,-321.80000000000075,1.665,5,111,22

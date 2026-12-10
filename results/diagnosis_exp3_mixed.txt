@@ -1,0 +1,34 @@
+=== Diagnostic report: 'exp3_mixed' (3 seeds) ===
+
+[WARN] HIGH LATE-TRAINING VARIANCE (seed 0)
+       Std of the last 400 episode returns is 678 (87% of the mean).
+       -> Lower lr late in training, or check that epsilon_end is not too high.
+[WARN] HIGH LATE-TRAINING VARIANCE (seed 1)
+       Std of the last 400 episode returns is 802 (104% of the mean).
+       -> Lower lr late in training, or check that epsilon_end is not too high.
+[WARN] HIGH LATE-TRAINING VARIANCE (seed 2)
+       Std of the last 400 episode returns is 806 (99% of the mean).
+       -> Lower lr late in training, or check that epsilon_end is not too high.
+[WARN] PHASE THRASHING (seed 0)
+       29.8 switches/episode (0.15 per step; the physical max is 0.20). Each switch costs a yellow step where nobody moves.
+       -> Increase switch_penalty (env) so that frequent switching is costly.
+[WARN] PHASE THRASHING (seed 1)
+       29.4 switches/episode (0.15 per step; the physical max is 0.20). Each switch costs a yellow step where nobody moves.
+       -> Increase switch_penalty (env) so that frequent switching is costly.
+[WARN] PHASE THRASHING (seed 2)
+       26.3 switches/episode (0.13 per step; the physical max is 0.20). Each switch costs a yellow step where nobody moves.
+       -> Increase switch_penalty (env) so that frequent switching is costly.
+[OK] Exploration schedule
+       Epsilon reached its floor (0.050).
+[OK] Learning progress (seed 0)
+       Return improved +27% (early -1067 -> late -777).
+[OK] Learning progress (seed 1)
+       Return improved +32% (early -1143 -> late -774).
+[OK] Learning progress (seed 2)
+       Return improved +29% (early -1155 -> late -816).
+[OK] Seed consistency
+       Frozen returns across seeds vary by 2% of the mean.
+[OK] Baseline comparison
+       Agent mean -381 matches or beats Longest-Queue (m=2) (-399).
+
+Summary: 0 fail, 6 warn, 0 info, 6 ok
