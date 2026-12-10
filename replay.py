@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation, PillowWriter
 
 from traffic_env import TrafficSignalEnv
-from agent import TabularQLearningAgent
+from agent import TabularQLearningAgent, load_trained_agent
 
 OUT_DIR = "results"
 LIGHT_COLORS = {"GREEN": "#00b894", "RED": "#ec4647", "YELLOW": "#f2a600"}
@@ -111,9 +111,9 @@ def save_gif(before, after, path, fps=10):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Before vs. After replay on one identical traffic episode.")
-    parser.add_argument("--tag", default="long", help="which trained Q-table to load as 'After'")
-    parser.add_argument("--seed", type=int, default=1,
-                        help="which training run's Q-table to load (1 = median of the 3 long runs)")
+    parser.add_argument("--tag", default="exp2_bins_pen1", help="which trained run to load as 'After'")
+    parser.add_argument("--seed", type=int, default=2,
+                        help="which training run's Q-table to load (2 = median of the 3 final runs)")
     parser.add_argument("--episode", type=int, default=1001, help="test traffic seed to replay")
     parser.add_argument("--rates", type=float, nargs=2, default=[0.35, 0.20])
     parser.add_argument("--no-gif", action="store_true", help="skip the animation (faster)")
@@ -124,8 +124,7 @@ if __name__ == "__main__":
     # "Before": a brand-new agent. Its Q-table is all zeros, so every choice is a coin flip.
     before_agent = TabularQLearningAgent(seed=args.seed)
     # "After": the same agent class, loaded with a trained Q-table.
-    after_agent = TabularQLearningAgent(seed=args.seed)
-    after_agent.q_table = np.load(os.path.join(OUT_DIR, f"q_table_{args.tag}_seed{args.seed}.npy"))
+    after_agent = load_trained_agent(args.tag, args.seed)
 
     before, before_sum = rollout(before_agent, args.episode, rates)
     after, after_sum = rollout(after_agent, args.episode, rates)

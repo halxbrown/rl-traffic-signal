@@ -3,16 +3,11 @@ import argparse
 import numpy as np
 
 from traffic_env import TrafficSignalEnv
-from agent import TabularQLearningAgent
+from agent import load_trained_agent
 
 TEST_SEEDS = list(range(1001, 1021))
 RATES = (0.35, 0.20)
 
-
-def load_agent(tag, seed):
-    agent = TabularQLearningAgent(seed=seed)
-    agent.q_table = np.load(f"results/q_table_{tag}_seed{seed}.npy")
-    return agent
 
 
 def wasted_green(info):
@@ -31,7 +26,7 @@ if __name__ == "__main__":
     parser.add_argument("--show-episode", type=int, default=1001)
     args = parser.parse_args()
 
-    agent = load_agent(args.tag, args.seed)
+    agent = load_trained_agent(args.tag, args.seed)
     env = TrafficSignalEnv(arrival_rates=RATES)
 
     # 1. How much of the Q-table did training ever touch?

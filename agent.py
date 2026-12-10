@@ -1,3 +1,6 @@
+import json
+import os
+
 import numpy as np
 from traffic_env import TrafficSignalEnv
 
@@ -134,6 +137,19 @@ class TabularQLearningAgent:
 
     def decay_epsilon(self):
         self.epsilon = max(self.epsilon_end, self.epsilon * self.epsilon_decay)
+
+
+def load_trained_agent(tag, seed, out_dir="results"):
+    """Rebuild a trained agent from its saved Q-table and the bucket edges in config_<tag>.json."""
+    kwargs = {}
+    cfg_path = os.path.join(out_dir, f"config_{tag}.json")
+    if os.path.exists(cfg_path):  # runs from before config files existed used the default buckets
+        with open(cfg_path) as f:
+            cfg = json.load(f)
+        kwargs = {"q_bins": tuple(cfg["q_bins"]), "time_bins": tuple(cfg["time_bins"])}
+    agent = TabularQLearningAgent(seed=seed, **kwargs)
+    agent.q_table = np.load(os.path.join(out_dir, f"q_table_{tag}_seed{seed}.npy"))
+    return agent
 
 
 # ---------------------------------------------------------------
