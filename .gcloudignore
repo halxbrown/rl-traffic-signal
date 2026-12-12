@@ -1,0 +1,15 @@
+# Upload only what the demo container needs
+.git
+.gitignore
+.venv/
+__pycache__/
+*.pyc
+results/*
+!results/config_exp3_mixed.json
+!results/q_table_exp3_mixed_seed0.npy
+!results/q_table_exp3_mixed_seed1.npy
+!results/q_table_exp3_mixed_seed2.npy
+.vs/
+*.pyproj
+*.slnx
+rl_traffic_signal.py

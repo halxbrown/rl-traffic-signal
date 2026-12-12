@@ -2,6 +2,8 @@
 
 A tabular Q-learning agent that controls a two-phase traffic signal at a single intersection, built step by step over four weeks. It is compared against Fixed-Time and Longest-Queue baselines, and an automated diagnostic agent (`diagnose.py`) audits each training run and suggests the next experiment.
 
+**Live 3D demo:** https://traffic-rl-demo-1002974632366.us-east1.run.app (watch the trained agent and a baseline control the same random traffic side by side; served from Google Cloud Run, source in `demo/`).
+
 ## Headline result
 
 Final model: `exp3_mixed` (refined state buckets, switch penalty 1, trained on randomized traffic). Scores come from 50 fresh traffic seeds (5001-5050) that were never used for training or model selection. Lower is better.
@@ -49,7 +51,8 @@ All randomness is seeded, so a full run regenerates the committed CSV results ex
 | `final_eval.py` | Validation (`--split val`) and final out-of-sample evaluation (`--split final`) at three demand levels |
 | `replay.py` | Before vs After (or agent vs Longest-Queue) step traces and GIF animation |
 | `reproduce.py` | Runs the whole pipeline with one command |
-
+| `demo/` | Live 3D demo: FastAPI backend (`app.py`) that simulates episodes on request, and a Three.js page (`static/index.html`) |
+| `Dockerfile`, `.gcloudignore` | Container and upload rules for deploying the demo to Cloud Run |
 ## Experiments
 
 | Run | What changed | Result (validation seeds, moderate traffic) |

@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traffic Signal RL: Live 3D Demo</title>
+<style>
+  :root {
+    --ink: #1d232b; --muted: #5b6573; --panel: rgba(255,255,255,0.92); --line: #dfe3e8;
+    --left: #f47230; --right: #257de0; --accent: #1d232b;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: #cfd8dc; }
+  :root { --side: 318px; }
+  #scene { position: fixed; top: 0; bottom: 0; right: 0; left: var(--side); }
+  #sidebar { position: fixed; top: 0; bottom: 0; left: 0; width: var(--side); background: #f6f7f9; border-right: 1px solid var(--line); overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+  #sidebar .panel { position: static; box-shadow: none; }
+  .panel { position: fixed; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 4px 18px rgba(0,0,0,0.08); backdrop-filter: blur(6px); }
+  #controls { padding: 14px 16px; }
+  #controls h1 { font-size: 16px; margin: 0 0 2px; }
+  #controls p.sub { margin: 0 0 12px; font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .presets { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px; }
+  button { font: inherit; font-size: 12px; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 6px; padding: 6px 8px; cursor: pointer; }
+  button:hover { border-color: #b8c0ca; }
+  button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); width: 100%; padding: 8px; font-weight: 600; margin-top: 4px; }
+  label { display: block; font-size: 12px; color: var(--muted); margin: 8px 0 3px; }
+  label b { color: var(--ink); font-weight: 600; }
+  input[type=range] { width: 100%; }
+  select, input[type=number] { width: 100%; font: inherit; font-size: 12px; padding: 5px 6px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  #status { font-size: 11px; color: var(--muted); margin-top: 8px; min-height: 14px; }
+  .card { top: 14px; width: 250px; padding: 12px 14px; transform: translateX(-50%); }
+  #card-left { left: calc(var(--side) + (100vw - var(--side)) * 0.25); }
+  #card-right { left: calc(var(--side) + (100vw - var(--side)) * 0.75); }
+  .card .name { font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+  .card .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .card .grid { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; font-size: 12px; }
+  .card .grid span:nth-child(odd) { color: var(--muted); }
+  .card .grid span:nth-child(even) { font-variant-numeric: tabular-nums; text-align: right; font-weight: 600; }
+  .card .final { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 11px; color: var(--muted); line-height: 1.5; }
+  #playback { left: calc(var(--side) + (100vw - var(--side)) / 2); transform: translateX(-50%); bottom: 14px; width: min(720px, calc(100vw - var(--side) - 28px)); padding: 10px 14px; display: grid; grid-template-columns: auto 1fr auto auto; gap: 12px; align-items: center; }
+  #stepLabel { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--muted); min-width: 92px; text-align: right; }
+  .speeds { display: flex; gap: 4px; }
+  #chartPanel { padding: 10px 12px 6px; }
+  #chartPanel .title { font-size: 12px; color: var(--muted); margin-bottom: 4px; display: flex; justify-content: space-between; }
+  #chart { width: 100%; height: 140px; display: block; }
+  .legend { display: flex; gap: 12px; font-size: 11px; color: var(--ink); margin-bottom: 4px; }
+  .legend i { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 4px; border-radius: 2px; }
+  #help { padding: 8px 12px; font-size: 11px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div id="scene"></div>
+
+<div id="sidebar">
+<div id="controls" class="panel">
+  <h1>Traffic Signal RL: Live Demo</h1>
+  <p class="sub">A tabular Q-learning agent (right) and a comparison controller (left) run the same random traffic. The server simulates each episode live.</p>
+  <div class="presets">
+    <button data-preset="moderate">Moderate</button>
+    <button data-preset="heavy">Heavy</button>
+    <button data-preset="reversed">Reversed</button>
+    <button data-preset="failure">Failure case</button>
+  </div>
+  <label>North-South arrivals: <b id="nsVal">0.35</b> cars/step</label>
+  <input id="ns" type="range" min="0.05" max="0.60" step="0.01" value="0.35">
+  <label>East-West arrivals: <b id="ewVal">0.20</b> cars/step</label>
+  <input id="ew" type="range" min="0.05" max="0.60" step="0.01" value="0.20">
+  <div class="row">
+    <div><label>Traffic seed</label><input id="seed" type="number" min="0" max="1000000" value="1001"></div>
+    <div><label>Compare against</label>
+      <select id="compare">
+        <option value="longest-queue">Longest-Queue</option>
+        <option value="fixed-time">Fixed-Time</option>
+        <option value="untrained">Untrained agent</option>
+        <option value="random">Random</option>
+      </select></div>
+  </div>
+  <button id="run" class="primary">Run simulation</button>
+  <div id="status"></div>
+</div>
+<div id="chartPanel" class="panel">
+  <div class="title"><span>Total cars waiting, by step</span></div>
+  <div class="legend"><span><i style="background:var(--left)"></i><span id="legL">Left</span></span><span><i style="background:var(--right)"></i>Trained agent</span></div>
+  <canvas id="chart"></canvas>
+</div>
+<div id="help" class="panel">Drag to orbit, scroll to zoom, right-drag to pan. Lower average queue is better.</div>
+</div>
+
+<div id="card-left" class="panel card"></div>
+<div id="card-right" class="panel card"></div>
+
+<div id="playback" class="panel">
+  <button id="play">Pause</button>
+  <input id="scrub" type="range" min="0" max="200" value="0">
+  <div class="speeds">
+    <button data-speed="1">1x</button><button data-speed="2" class="active">2x</button><button data-speed="4">4x</button><button data-speed="8">8x</button>
+  </div>
+  <div id="stepLabel">step 0 / 200</div>
+</div>
+
+<script type="importmap">
+{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+// ------------------------------------------------------------------
+// Scene constants (1 unit ~ 1 metre)
+// ------------------------------------------------------------------
+const OFFSET = 44;        // each intersection's distance from the scene centre
+const LANE = 3.5;         // lane width; each road has 2 lanes per direction
+const ROAD_W = 4 * LANE;  // road width
+const ARM = 40;           // road length from the centre to the end of each arm
+const STOP = ROAD_W / 2 + 2.6; // stop line distance from the intersection centre
+const GAP = 4.0;          // distance between queued cars (car length 3.4 + space)
+const BASE_RATE = 3;      // simulation steps per second at 1x
+
+const COLORS = { left: 0xf47230, right: 0x257de0 };
+const CAR_COLORS = [0xd9dde2, 0x2b2f36, 0x8a929c, 0xb23a3a, 0x2f5d8a, 0xe8e2d0, 0x4b6b4f, 0x6d4c7d, 0xc9a23a];
+
+// ------------------------------------------------------------------
+// Renderer, camera, lights
+// ------------------------------------------------------------------
+const container = document.getElementById("scene");
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+const sceneW = () => container.clientWidth, sceneH = () => container.clientHeight;
+renderer.setSize(sceneW(), sceneH());
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+container.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xcfd8dc);
+scene.fog = new THREE.Fog(0xcfd8dc, 240, 460);
+
+const camera = new THREE.PerspectiveCamera(40, sceneW() / sceneH(), 0.5, 700);
+camera.position.set(0, 118, 126);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 0, 8);
+controls.maxPolarAngle = Math.PI * 0.46;
+controls.minDistance = 20;
+controls.maxDistance = 220;
+controls.enableDamping = true;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a9a8a, 0.9));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+sun.position.set(-60, 110, 50);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -130, right: 130, top: 80, bottom: -80, near: 10, far: 320 });
+scene.add(sun);
+
+// ------------------------------------------------------------------
+// Static world: ground, roads, markings, sidewalks, buildings, trees
+// ------------------------------------------------------------------
+const mat = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.9, ...extra });
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(600, 400), mat(0x9fb59a));
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+
+function box(w, h, d, material, x, y, z, parent = scene) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
+  m.position.set(x, y, z);
+  m.castShadow = true;
+  m.receiveShadow = true;
+  parent.add(m);
+  return m;
+}
+
+const roadMat = mat(0x3b3f45), whiteMat = mat(0xf2f2f2), yellowMat = mat(0xe6b422), walkMat = mat(0xc8c3b8);
+let rngState = 7;
+const rand = () => ((rngState = (rngState * 16807) % 2147483647) / 2147483647);
+
+function buildIntersection(cx) {
+  const g = new THREE.Group();
+  g.position.x = cx;
+  scene.add(g);
+  // roads
+  box(ROAD_W, 0.05, ARM * 2, roadMat, 0, 0.02, 0, g).castShadow = false;
+  box(ARM * 2, 0.05, ROAD_W, roadMat, 0, 0.025, 0, g).castShadow = false;
+  // centre lines (double yellow), lane dividers (dashed white) and stop lines
+  for (const s of [-1, 1]) {
+    const len = ARM - STOP, mid = s * (STOP + len / 2);
+    for (const o of [-0.2, 0.2]) {
+      box(0.14, 0.06, len, yellowMat, o, 0.04, mid, g).castShadow = false;
+      box(len, 0.06, 0.14, yellowMat, mid, 0.04, o, g).castShadow = false;
+    }
+  }
+  for (let d = STOP + 1; d < ARM - 1; d += 4) {
+    for (const s of [-1, 1]) for (const lane of [-LANE, LANE]) {
+      box(0.14, 0.06, 2, whiteMat, lane, 0.04, s * (d + 1), g).castShadow = false;
+      box(2, 0.06, 0.14, whiteMat, s * (d + 1), 0.04, lane, g).castShadow = false;
+    }
+  }
+  box(ROAD_W / 2, 0.06, 0.5, whiteMat, -ROAD_W / 4, 0.045, -STOP + 0.4, g);   // southbound stop line (north arm)
+  box(ROAD_W / 2, 0.06, 0.5, whiteMat, ROAD_W / 4, 0.045, STOP - 0.4, g);     // northbound stop line (south arm)
+  box(0.5, 0.06, ROAD_W / 2, whiteMat, -STOP + 0.4, 0.045, ROAD_W / 4, g);    // eastbound stop line (west arm)
+  box(0.5, 0.06, ROAD_W / 2, whiteMat, STOP - 0.4, 0.045, -ROAD_W / 4, g);    // westbound stop line (east arm)
+  // crosswalk stripes
+  for (let k = -6; k <= 6; k++) {
+    for (const s of [-1, 1]) {
+      box(0.6, 0.06, 1.8, whiteMat, k * 1.1, 0.046, s * (ROAD_W / 2 + 1.2), g).castShadow = false;
+      box(1.8, 0.06, 0.6, whiteMat, s * (ROAD_W / 2 + 1.2), 0.046, k * 1.1, g).castShadow = false;
+    }
+  }
+  // sidewalks, buildings and trees in the four corners
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+    const size = ARM - ROAD_W / 2 - 0.1, c = ROAD_W / 2 + 0.1 + size / 2;
+    box(size, 0.3, size, walkMat, sx * c, 0.15, sz * c, g).castShadow = false;
+    for (let b = 0; b < 3; b++) {
+      const tall = sz < 0;  // buildings behind the intersection can be tall; in front they stay low
+      const h = tall ? 6 + rand() * 12 : 2 + rand() * 3, w = 5 + rand() * 3, d = 5 + rand() * 3;
+      const bx = sx * (ROAD_W / 2 + 9 + b * 9), bz = sz * (ROAD_W / 2 + 10 + rand() * 12);
+      const shade = [0xe3ddd2, 0xd1c7b7, 0xb9c2c9, 0xcfd6c4, 0xe6d3c1][Math.floor(rand() * 5)];
+      box(w, h, d, mat(shade, { roughness: 0.8 }), bx, h / 2 + 0.3, bz, g);
+    }
+    for (let t = 0; t < 3; t++) {
+      const tx = sx * (ROAD_W / 2 + 2.5), tz = sz * (ROAD_W / 2 + 7 + t * 10);
+      box(0.4, 1.6, 0.4, mat(0x6b4f3a), tx, 1.1, tz, g);  // trunk
+      const crown = new THREE.Mesh(new THREE.ConeGeometry(1.4, 3.2, 7), mat(0x4f7a4a));
+      crown.position.set(tx, 3.4, tz);
+      crown.castShadow = true;
+      g.add(crown);
+    }
+  }
+  // traffic signals: one head per approach, on the near-right corner
+  const heads = { ns: [], ew: [] };
+  const housingMat = mat(0x22262b, { roughness: 0.6 });
+  const headSpots = [
+    { key: "ns", x: -ROAD_W / 2 - 1, z: -STOP - 0.5, rot: 0 },          // for southbound cars
+    { key: "ns", x: ROAD_W / 2 + 1, z: STOP + 0.5, rot: Math.PI },      // northbound
+    { key: "ew", x: -STOP - 0.5, z: ROAD_W / 2 + 1, rot: Math.PI / 2 },  // eastbound
+    { key: "ew", x: STOP + 0.5, z: -ROAD_W / 2 - 1, rot: -Math.PI / 2 }, // westbound
+  ];
+  for (const s of headSpots) {
+    const pole = new THREE.Group();
+    pole.position.set(s.x, 0, s.z);
+    pole.rotation.y = s.rot;
+    g.add(pole);
+    box(0.3, 5, 0.3, housingMat, 0, 2.5, 0, pole);
+    box(1.3, 3.4, 0.9, housingMat, 0, 5.6, 0, pole);
+    const lamps = {};
+    [["red", 0xff3b30, 6.65], ["yellow", 0xffcc00, 5.6], ["green", 0x34c759, 4.55]].forEach(([name, color, y]) => {
+      const m = new THREE.MeshStandardMaterial({ color: 0x333333, emissive: color, emissiveIntensity: 0.05 });
+      const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.46, 16, 12), m);
+      lamp.position.set(0, y, -0.5);
+      pole.add(lamp);
+      lamps[name] = m;
+    });
+    heads[s.key].push(lamps);
+  }
+  const outline = new THREE.LineLoop(
+    new THREE.BufferGeometry().setFromPoints([[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => new THREE.Vector3(a * ARM, 0.4, b * ARM))),
+    new THREE.LineBasicMaterial({ color: cx < 0 ? COLORS.left : COLORS.right }));
+  g.add(outline);
+  return { group: g, heads };
+}
+
+const sides = {
+  left: { cx: -OFFSET, ...buildIntersection(-OFFSET) },
+  right: { cx: OFFSET, ...buildIntersection(OFFSET) },
+};
+
+// ------------------------------------------------------------------
+// Cars
+// ------------------------------------------------------------------
+const carGeo = { body: new THREE.BoxGeometry(1.8, 0.8, 3.4), cab: new THREE.BoxGeometry(1.5, 0.6, 1.8) };
+const cabMat = mat(0x1b2530, { roughness: 0.3, metalness: 0.4 });
+
+function makeCar() {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(carGeo.body, mat(CAR_COLORS[Math.floor(Math.random() * CAR_COLORS.length)], { roughness: 0.5, metalness: 0.3 }));
+  body.position.y = 0.65; body.castShadow = true;
+  const cab = new THREE.Mesh(carGeo.cab, cabMat);
+  cab.position.set(0, 1.35, -0.2); cab.castShadow = true;
+  g.add(body, cab);
+  scene.add(g);
+  return g;
+}
+
+// Each approach (0 = North-South, 1 = East-West) has 4 lanes: 2 on each arm, one per travel direction.
+// "dir" is the unit vector cars drive along; "off" is the lane's sideways position.
+// Slot k of a lane sits STOP + 2 + k*GAP behind the intersection centre.
+const LANES = [
+  [ { dir: [0, 1], off: [-LANE / 2, 0] }, { dir: [0, 1], off: [-LANE * 1.5, 0] },     // southbound (north arm)
+    { dir: [0, -1], off: [LANE / 2, 0] }, { dir: [0, -1], off: [LANE * 1.5, 0] } ],   // northbound (south arm)
+  [ { dir: [1, 0], off: [0, LANE / 2] }, { dir: [1, 0], off: [0, LANE * 1.5] },       // eastbound (west arm)
+    { dir: [-1, 0], off: [0, -LANE / 2] }, { dir: [-1, 0], off: [0, -LANE * 1.5] } ], // westbound (east arm)
+];
+
+function slotPos(cx, lane, k) {
+  const dist = STOP + 2 + k * GAP;
+  return new THREE.Vector3(cx + lane.off[0] - lane.dir[0] * dist, 0, lane.off[1] - lane.dir[1] * dist);
+}
+
+class SideTraffic {
+  constructor(side) { this.side = side; this.queues = [[[], [], [], []], [[], [], [], []]]; this.leaving = []; this.rr = [0, 0]; }
+  clear() {
+    for (const ap of this.queues) for (const q of ap) for (const c of q) scene.remove(c);
+    for (const l of this.leaving) scene.remove(l.car);
+    this.queues = [[[], [], [], []], [[], [], [], []]]; this.leaving = [];
+  }
+  count(ap) { return this.queues[ap].reduce((n, q) => n + q.length, 0); }
+  // pick the shortest lane (ties broken round-robin) for a new car; the longest lane for a departure
+  pick(ap, shortest) {
+    const qs = this.queues[ap], n = qs.length;
+    let best = -1;
+    for (let j = 0; j < n; j++) {
+      const i = (this.rr[ap] + j) % n;
+      if (best < 0 || (shortest ? qs[i].length < qs[best].length : qs[i].length > qs[best].length)) best = i;
+    }
+    this.rr[ap] = (best + 1) % n;
+    return best;
+  }
+  arrive(ap, animate) {
+    const li = this.pick(ap, true), lane = LANES[ap][li], q = this.queues[ap][li];
+    const car = makeCar();
+    car.rotation.y = Math.atan2(lane.dir[0], lane.dir[1]);
+    const target = slotPos(this.side.cx, lane, q.length);
+    car.position.copy(animate ? slotPos(this.side.cx, lane, (ARM - STOP) / GAP) : target);
+    q.push(car);
+  }
+  depart(ap, animate) {
+    const li = this.pick(ap, false), q = this.queues[ap][li];
+    const car = q.shift();
+    if (!car) return;
+    if (!animate) { scene.remove(car); return; }
+    const d = LANES[ap][li].dir;
+    this.leaving.push({ car, vx: d[0], vz: d[1] });
+  }
+  // Drop cars from the back (queue cap / spillback) or add them until counts match the simulation.
+  reconcile(ap, target, animate) {
+    while (this.count(ap) > target) scene.remove(this.queues[ap][this.pick(ap, false)].pop());
+    while (this.count(ap) < target) this.arrive(ap, animate);
+  }
+  update(dt, speedFactor) {
+    const k = 1 - Math.exp(-dt * 5 * speedFactor);
+    this.queues.forEach((lanes, ap) => lanes.forEach((q, li) =>
+      q.forEach((car, i) => car.position.lerp(slotPos(this.side.cx, LANES[ap][li], i), k))));
+    const v = 18 * speedFactor;
+    this.leaving = this.leaving.filter(l => {
+      l.car.position.x += l.vx * v * dt;
+      l.car.position.z += l.vz * v * dt;
+      const out = Math.abs(l.car.position.x - this.side.cx) > ARM || Math.abs(l.car.position.z) > ARM;
+      if (out) scene.remove(l.car);
+      return !out;
+    });
+  }
+}
+sides.left.traffic = new SideTraffic(sides.left);
+sides.right.traffic = new SideTraffic(sides.right);
+
+function setLights(side, frame) {
+  const phase = frame.phase, clearing = frame.clearing;
+  for (const [key, ap] of [["ns", 0], ["ew", 1]]) {
+    const state = phase !== ap ? "red" : clearing ? "yellow" : "green";
+    for (const lamps of side.heads[key]) {
+      for (const name of ["red", "yellow", "green"]) lamps[name].emissiveIntensity = name === state ? 3 : 0.04;
+    }
+  }
+}
+
+// ------------------------------------------------------------------
+// Playback state
+// ------------------------------------------------------------------
+let data = null, step = 0, playing = true, speed = 2, acc = 0;
+const $ = id => document.getElementById(id);
+
+function frameAt(sideData, s) {
+  return s === 0 ? { ...sideData.start, clearing: false, total_cleared: 0, total_switches: 0, cleared: 0, arrivals: [0, 0] }
+                 : sideData.frames[s - 1];
+}
+
+// Jump straight to step s (used when scrubbing or starting a run): no animation.
+function jumpTo(s) {
+  step = s;
+  for (const key of ["left", "right"]) {
+    const side = sides[key], f = frameAt(data[key], s);
+    side.traffic.clear();
+    side.traffic.reconcile(0, f.q_ns, false);
+    side.traffic.reconcile(1, f.q_ew, false);
+    setLights(side, f);
+  }
+  refreshUI();
+}
+
+// Advance one step with animation: departures drive off, arrivals drive in.
+function advance() {
+  if (step >= 200) { playing = false; $("play").textContent = "Replay"; return; }
+  step += 1;
+  for (const key of ["left", "right"]) {
+    const side = sides[key], f = data[key].frames[step - 1];
+    setLights(side, f);
+    for (let i = 0; i < f.arrivals[0]; i++) side.traffic.arrive(0, true);
+    for (let i = 0; i < f.arrivals[1]; i++) side.traffic.arrive(1, true);
+    if (f.cleared > 0 && !f.clearing) side.traffic.depart(f.phase, true);
+    side.traffic.reconcile(0, f.q_ns, true);
+    side.traffic.reconcile(1, f.q_ew, true);
+  }
+  refreshUI();
+}
+
+// ------------------------------------------------------------------
+// Cards, chart, labels
+// ------------------------------------------------------------------
+function cardHTML(key) {
+  const d = data[key], f = frameAt(d, step);
+  const upto = d.frames.slice(0, Math.max(step, 1));
+  const avg = step === 0 ? f.q_ns + f.q_ew : upto.reduce((s, x) => s + x.q_ns + x.q_ew, 0) / upto.length;
+  const color = key === "left" ? "var(--left)" : "var(--right)";
+  const light = ap => (f.phase !== ap ? "red" : f.clearing ? "yellow" : "green");
+  return `<div class="name"><span class="dot" style="background:${color}"></span>${d.name}</div>
+    <div class="grid">
+      <span>Waiting now, NS / EW</span><span>${f.q_ns} / ${f.q_ew}</span>
+      <span>Average so far</span><span>${avg.toFixed(2)}</span>
+      <span>Cars cleared</span><span>${f.total_cleared}</span>
+      <span>Switches</span><span>${f.total_switches}</span>
+      <span>Lights, NS / EW</span><span>${light(0)} / ${light(1)}</span>
+    </div>
+    <div class="final">Full episode: avg queue <b>${d.summary.avg_queue}</b>, peak ${d.summary.max_queue}, cleared ${d.summary.cleared}, ${d.summary.switches} switches</div>`;
+}
+
+const chart = $("chart"), ctx = chart.getContext("2d");
+function drawChart() {
+  const dpr = window.devicePixelRatio || 1;
+  const w = chart.clientWidth, h = chart.clientHeight;
+  if (chart.width !== w * dpr) { chart.width = w * dpr; chart.height = h * dpr; }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  if (!data) return;
+  const series = ["left", "right"].map(k => data[k].frames.map(f => f.q_ns + f.q_ew));
+  const ymax = Math.max(10, ...series.flat()) * 1.1;
+  const pad = { l: 26, r: 6, t: 6, b: 16 };
+  const X = i => pad.l + (i / 199) * (w - pad.l - pad.r);
+  const Y = v => h - pad.b - (v / ymax) * (h - pad.t - pad.b);
+  ctx.font = "10px system-ui"; ctx.fillStyle = "#5b6573"; ctx.strokeStyle = "#e6e9ed"; ctx.lineWidth = 1;
+  for (const v of [0, Math.round(ymax / 2), Math.round(ymax * 0.9)]) {
+    ctx.beginPath(); ctx.moveTo(pad.l, Y(v)); ctx.lineTo(w - pad.r, Y(v)); ctx.stroke();
+    ctx.fillText(v, 2, Y(v) + 3);
+  }
+  ctx.fillText("step", w - 28, h - 3);
+  ["#f47230", "#257de0"].forEach((color, idx) => {
+    ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.beginPath();
+    series[idx].forEach((v, i) => (i ? ctx.lineTo(X(i), Y(v)) : ctx.moveTo(X(i), Y(v))));
+    ctx.stroke();
+  });
+  if (step > 0) {
+    ctx.strokeStyle = "#1d232b"; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+    ctx.beginPath(); ctx.moveTo(X(step - 1), pad.t); ctx.lineTo(X(step - 1), h - pad.b); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+}
+
+function refreshUI() {
+  if (!data) return;
+  $("card-left").innerHTML = cardHTML("left");
+  $("card-right").innerHTML = cardHTML("right");
+  $("scrub").value = step;
+  $("stepLabel").textContent = `step ${step} / 200`;
+  drawChart();
+}
+
+// Keep each stat card centred above its intersection as the camera moves
+function placeCards() {
+  const r = container.getBoundingClientRect();
+  for (const [id, key] of [["card-left", "left"], ["card-right", "right"]]) {
+    const p = new THREE.Vector3(sides[key].cx, 0, 0).project(camera);
+    const x = r.left + (p.x * 0.5 + 0.5) * r.width;
+    $(id).style.left = `${Math.min(Math.max(x, r.left + 135), r.right - 135)}px`;
+  }
+}
+
+// ------------------------------------------------------------------
+// Controls
+// ------------------------------------------------------------------
+const PRESETS = {
+  moderate: { ns: 0.35, ew: 0.20, seed: 1001 },
+  heavy:    { ns: 0.50, ew: 0.25, seed: 5001 },
+  reversed: { ns: 0.20, ew: 0.35, seed: 5001 },
+  failure:  { ns: 0.50, ew: 0.25, seed: 5043 },
+};
+function syncLabels() { $("nsVal").textContent = (+$("ns").value).toFixed(2); $("ewVal").textContent = (+$("ew").value).toFixed(2); }
+$("ns").oninput = $("ew").oninput = () => { syncLabels(); markPreset(null); };
+function markPreset(name) { document.querySelectorAll("[data-preset]").forEach(b => b.classList.toggle("active", b.dataset.preset === name)); }
+document.querySelectorAll("[data-preset]").forEach(b => b.onclick = () => {
+  const p = PRESETS[b.dataset.preset];
+  $("ns").value = p.ns; $("ew").value = p.ew; $("seed").value = p.seed; syncLabels(); markPreset(b.dataset.preset); run();
+});
+document.querySelectorAll("[data-speed]").forEach(b => b.onclick = () => {
+  speed = +b.dataset.speed;
+  document.querySelectorAll("[data-speed]").forEach(x => x.classList.toggle("active", x === b));
+});
+$("play").onclick = () => {
+  if (!data) return;
+  if (step >= 200) { jumpTo(0); playing = true; }
+  else playing = !playing;
+  $("play").textContent = playing ? "Pause" : "Play";
+};
+$("scrub").oninput = e => { if (data) { jumpTo(+e.target.value); } };
+$("run").onclick = () => run();
+
+async function run() {
+  const q = new URLSearchParams({ ns: $("ns").value, ew: $("ew").value, seed: $("seed").value, compare: $("compare").value });
+  $("status").textContent = "Simulating on the server...";
+  try {
+    const res = await fetch(`/api/simulate?${q}`);
+    if (!res.ok) throw new Error(`server returned ${res.status}`);
+    data = await res.json();
+    $("legL").textContent = data.left.name;
+    $("status").textContent = `Seed ${data.seed}, NS ${data.rates[0]}, EW ${data.rates[1]}: both controllers see identical traffic.`;
+    jumpTo(0);
+    playing = true; acc = 0; $("play").textContent = "Pause";
+  } catch (err) {
+    $("status").textContent = `Could not run the simulation (${err.message}).`;
+  }
+}
+
+// ------------------------------------------------------------------
+// Main loop
+// ------------------------------------------------------------------
+const clock = new THREE.Clock();
+function tick() {
+  const dt = Math.min(clock.getDelta(), 0.1);
+  if (data && playing) {
+    acc += dt * BASE_RATE * speed;
+    while (acc >= 1 && playing) { acc -= 1; advance(); }
+  }
+  for (const key of ["left", "right"]) sides[key].traffic.update(dt, Math.max(1, speed * 0.75));
+  controls.update();
+  renderer.render(scene, camera);
+  placeCards();
+}
+renderer.setAnimationLoop(tick);
+window.addEventListener("resize", () => {
+  camera.aspect = sceneW() / sceneH();
+  camera.updateProjectionMatrix();
+  renderer.setSize(sceneW(), sceneH());
+  drawChart();
+});
+
+syncLabels(); markPreset("moderate"); run();
+</script>
+</body>
+</html>
